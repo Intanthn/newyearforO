@@ -1,0 +1,1204 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050204">
+<title>Untuk kamu</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23ff2e7e' d='M16 28 4 16a7 7 0 0 1 12-8 7 7 0 0 1 12 8z'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Young+Serif&display=swap" rel="stylesheet">
+
+<script>
+/* =====================================================================
+   UBAH DI SINI. Semua kata-kata ada di bagian ini.
+   Kata yang diapit *bintang* akan berwarna pink.
+   ===================================================================== */
+const NAMA = "Ovira";           // nama panggilan dia
+const DARI = "aku";             // namamu, muncul di akhir surat
+const MUSIK = "musik.mp3";      // bisa diganti lagu kalian (nama file sama)
+
+const KATA = {
+  buket:   ["Setiap huruf di buket ini artinya sama.",
+            "*Aku sayang kamu.*"],
+  bumi:    ["Aku bisa bilang sayang dalam bahasa seluruh dunia,",
+            "tapi tujuannya cuma satu orang.",
+            "*Kamu.*"],
+  tahun26: ["Sebelum tahun ini selesai, ada yang mau aku bilang.",
+            "*Terima kasih* untuk semua yang sudah kamu lakukan di 2026."],
+  gunung:  ["Aku lihat sekeras apa kamu berusaha.",
+            "Capek yang kamu simpan sendiri. Langkah yang tetap kamu ambil.",
+            "Kamu nggak menyerah. Buat aku, *itu hebat banget.*"],
+  payung:  ["Terima kasih sudah jadi tempat paling aman buat aku.",
+            "Di dekat kamu, hujan sederas apa pun rasanya tenang.",
+            "Kamu peduli sama aku tanpa pernah minta dipuji."],
+  mahkota: ["Jadi sekarang, biar aku yang memuji.",
+            "Kamu *laki-laki hebat.* Kuat, bertanggung jawab, bisa diandalkan.",
+            "Aku kagum sama kamu. Aku percaya sama langkahmu.",
+            "Di hidupku, *kamu king-nya.*"],
+  hati:    ["*Aku bangga sama kamu.*",
+            "Bukan cuma karena hasilnya, tapi karena laki-laki seperti apa kamu.",
+            "Dan aku bangga bisa jadi orang yang ada di perjalananmu."],
+  tahun27: ["Selamat datang, 2027.",
+            "*This is your year.*"],
+  roket:   ["Terbang setinggi yang kamu mau.",
+            "Semoga jalanmu dibukakan dan usahamu dibalas berlipat.",
+            "Kalau jatuh sekali, bangkit lagi. *Aku tetap di sampingmu.*"],
+  lentera: ["Ini doaku untuk kamu.",
+            "Semoga badanmu sehat dan pikiranmu tenang.",
+            "Semoga kamu dikelilingi orang baik dan dijauhkan dari yang menyakiti.",
+            "Semoga kamu dikuatkan di hari yang berat, dan *selalu pulang dengan selamat.*"],
+  kita:    ["Dan untuk *kita berdua:*",
+            "semoga makin dewasa, makin sabar, makin saling mengerti.",
+            "Tumbuh bareng, sampai semua rencana kita jadi cerita."],
+  akhir:   ["Terima kasih untuk 2026, {nama}.",
+            "Ayo jalani 2027 sama-sama.",
+            "*Aku sayang kamu.*"],
+};
+
+const SURAT = [
+  "Untuk {nama},",
+  "Tahun 2026 sebentar lagi selesai, dan aku nggak mau tahun ini lewat begitu saja tanpa bilang terima kasih. Terima kasih sudah berusaha sekeras itu. Terima kasih untuk waktu, tenaga, dan sabar yang kamu kasih, termasuk yang nggak pernah kamu ceritakan.",
+  "Aku bangga sama kamu. Aku bangga lihat caramu bertanggung jawab, caramu tetap berdiri waktu keadaan berat, dan caramu peduli sama orang yang kamu sayang. Kamu laki-laki yang bisa diandalkan, dan aku merasa beruntung setiap kali ingat laki-laki itu kamu.",
+  "Untuk 2027, semoga kamu makin berkembang, makin sehat, makin percaya sama kemampuanmu sendiri. Semoga pintu yang selama ini kamu ketuk akhirnya terbuka. Kejar semuanya. Kalau capek, istirahat di aku. Kalau ragu, ingat ada satu orang yang selalu yakin sama kamu.",
+  "Dan untuk kita, semoga makin kuat, makin saling mengerti, dan makin banyak hal baik yang kita jalani berdua.",
+  "Aku terinspirasi olehmu.",
+];
+/* ===================== batas bagian yang diubah ====================== */
+</script>
+
+<style>
+  :root { --pink: #ff4f97; --terang: #ffe9f1; --redup: #a8808f; --gelap: #050204;
+          --serif: "Young Serif", Georgia, "Times New Roman", serif;
+          --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; background: var(--gelap); color: var(--terang); overflow: hidden;
+               -webkit-tap-highlight-color: transparent; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  button:focus-visible { outline: 2px solid var(--pink); outline-offset: 4px; }
+
+  #kata { position: fixed; left: 50%; bottom: calc(9.5vh + env(safe-area-inset-bottom)); width: min(88vw, 900px);
+          transform: translateX(-50%); text-align: center; pointer-events: none;
+          font: 400 clamp(23px, 6.3vw, 32px)/1.32 var(--serif); text-wrap: balance;
+          text-shadow: 0 0 22px #050204, 0 0 6px #050204, 0 2px 40px #050204; }
+  #kata span { display: inline-block; opacity: 0; transform: translateY(.5em); filter: blur(7px);
+               transition: opacity .7s, transform .9s cubic-bezier(.2,.8,.2,1), filter .7s; }
+  #kata.ada span { opacity: 1; transform: none; filter: none; transition-delay: calc(var(--i) * 70ms); }
+  #kata em { font-style: normal; color: var(--pink); text-shadow: 0 0 26px rgba(255,60,140,.6), 0 0 6px #050204; }
+
+  #buka { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center;
+          justify-content: flex-end; gap: 20px; padding: 0 24px calc(11vh + env(safe-area-inset-bottom));
+          text-align: center; transition: opacity 1s; }
+  #buka h1 { font: 400 clamp(32px, 9vw, 54px)/1.1 var(--serif); text-shadow: 0 0 30px #050204, 0 0 8px #050204; }
+  .tombol { font: 400 18px/1 var(--serif); color: #fff; background: #d81e63; padding: 17px 32px; border-radius: 99px;
+            box-shadow: 0 0 44px rgba(255,50,130,.45); transition: background .2s, opacity .4s; }
+  .tombol:hover { background: #f02c76; }
+  .tombol[disabled] { background: #3a1523; color: #d3a5b7; box-shadow: none; cursor: default; }
+  #buka p, #catatan { font: 13px/1.5 var(--mono); color: var(--redup); }
+
+  #kendali { position: fixed; top: calc(10px + env(safe-area-inset-top)); right: 10px; display: flex; gap: 2px;
+             opacity: 0; transition: opacity .5s; pointer-events: none; }
+  #kendali.ada { opacity: .75; pointer-events: auto; }
+  #kendali button { width: 44px; height: 44px; display: grid; place-items: center; }
+  #kendali svg { width: 20px; height: 20px; fill: none; stroke: var(--terang); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  #garis { position: fixed; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--pink);
+           transform-origin: 0 0; transform: scaleX(0); opacity: .7; }
+
+  #tamat { position: fixed; left: 0; right: 0; bottom: calc(8vh + env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap;
+           gap: 12px 18px; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: opacity 1.2s; }
+  #tamat.ada { opacity: 1; pointer-events: auto; }
+  #tamat .lagi { padding: 16px 14px; font: 400 17px/1 var(--serif); text-shadow: 0 0 8px #050204; }
+
+  dialog { margin: auto; width: min(92vw, 600px); max-height: 84vh; overflow: auto; border: 0; border-radius: 6px;
+           background: #fbeef3; color: #3a1020; padding: clamp(26px, 6vw, 50px); font: 400 18px/1.68 var(--serif); }
+  dialog::backdrop { background: rgba(5,2,4,.74); }
+  dialog:focus { outline: 0; }
+  dialog p { margin-bottom: 1.05em; } dialog p:first-child { font-size: 1.35em; color: #c2185b; }
+  dialog .tombol { display: block; margin: 1.6em auto 0; }
+
+  @media (min-aspect-ratio: 1/1) {
+    #kata { bottom: 7vh; font-size: clamp(24px, 2.7vw, 42px); }
+    #buka { padding-bottom: 8vh; }
+  }
+</style>
+</head>
+<body>
+<canvas id="layar" aria-label="Animasi dari ribuan huruf yang berarti aku sayang kamu"></canvas>
+<div id="kata" aria-live="polite"></div>
+<div id="garis"></div>
+<div id="kendali">
+  <button id="tjeda" aria-label="Jeda"><svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button>
+  <button id="tsuara" aria-label="Matikan musik"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10zM17 9a4 4 0 0 1 0 6"/></svg></button>
+</div>
+<div id="buka">
+  <h1 id="judul">Untuk kamu</h1>
+  <button class="tombol" id="mulai" disabled>Menyusun huruf 0%</button>
+  <p>Nyalakan suara ya</p>
+</div>
+<div id="tamat"><button class="tombol" id="tsurat">Baca suratku</button><button class="lagi" id="tlagi">Putar lagi</button></div>
+<dialog id="surat" tabindex="-1" aria-label="Surat"></dialog>
+<audio id="lagu" preload="auto" playsinline></audio>
+
+<script id="kode">
+"use strict";
+// Semua yang terlihat di layar ditulis, bukan digambar.
+// Setiap titiknya satu huruf dari kalimat sayang.
+
+const SAYANG = [
+  "aku sayang kamu", "i love you", "je t'aime", "愛してる", "te amo",
+  "사랑해", "ich liebe dich", "أحبك", "я тебя люблю", "ti amo",
+  "我爱你", "seni seviyorum", "ฉันรักเธอ", "eu te amo", "σ' αγαπώ",
+  "मैं तुमसे प्यार करती हूँ", "ik hou van jou", "em yêu anh", "jag älskar dig",
+  "אני אוהבת אותך", "kocham cię", "mahal kita", "miluji tě", "دوستت دارم",
+  "szeretlek", "jeg elsker deg", "я тебе кохаю", "আমি তোমাকে ভালোবাসি",
+  "te iubesc", "nakupenda", "მიყვარხარ", "jeg elsker dig", "би чамд хайртай",
+  "minä rakastan sinua", "ես սիրում եմ քեզ", "ég elska þig", "volim te",
+  "обичам те", "ma armastan sind", "es tevi mīlu", "aš tave myliu",
+  "ľúbim ťa", "ljubim te", "të dua", "ek het jou lief",
+];
+
+const { sin, cos, PI, exp, hypot, floor, round, min, max, sqrt, abs } = Math;
+const $ = (id) => document.getElementById(id);
+const jepit = (x, a = 0, b = 1) => min(b, max(a, x));
+const halus = (a, b, x) => { x = jepit((x - a) / (b - a)); return x * x * (3 - 2 * x); };
+const campur = (a, b, k) => a + (b - a) * k;
+const baur = (a, b, k) => a.map((v, i) => campur(v, b[i], k));
+const kurang = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const silang = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const satuan = (v) => { const n = hypot(...v) || 1; return v.map((x) => x / n); };
+const acak = (benih) => () => {
+  benih = (benih + 0x6d2b79f5) | 0;
+  let t = Math.imul(benih ^ (benih >>> 15), 1 | benih);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
+
+// ---- warna ----
+const PINK_TUA = [0.52, 0, 0.15], PINK = [1, 0.08, 0.42], PINK_MUDA = [1, 0.44, 0.7];
+const HIJAU = [0.05, 1, 0.45], PITA = [1, 0.42, 0.66], EMAS = [1, 0.66, 0.16];
+const PUTIH = [1, 0.9, 0.94], BIRU = [0.2, 0.55, 1], MERAH = [1, 0.05, 0.2];
+
+// ---- kelopak peony ----
+const SUDUT_EMAS = PI * (3 - sqrt(5));
+function buatPeony(benih, cw, ch, jumlah = 80) {
+  const r = acak(benih), hasil = [];
+  for (let n = 0; n < jumlah; n++) {
+    const q = (n + 0.5) / jumlah;                 // 0 = tengah, 1 = luar
+    const L = (0.36 + 0.68 * q ** 0.8) * (0.92 + 0.16 * r());
+    const w = (0.17 + 0.42 * q ** 0.9) * (0.9 + 0.2 * r());
+    const ph = r() * 6.28, geser = floor(r() * 999);
+    const nx = max(3, round((2 * w) / cw)), ny = max(4, round(L / ch));
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+      const u = ((i + 0.5) / nx) * 2 - 1, y = ((j + 0.5) / ny) * L;
+      const tepi = 1 - 0.07 * abs(sin(2.6 * u + ph)) - 0.012 * sin(7 * u + 2 * ph);
+      const t = y / (L * tepi);
+      if (t >= 1) continue;
+      const lebar = t < 0.62 ? 0.34 + 0.66 * halus(0, 0.62, t)
+                             : sqrt(max(0, 1 - ((t - 0.62) / 0.38) ** 2));
+      if (abs(u) >= lebar) continue;
+      hasil.push([u * w, y, q, n * SUDUT_EMAS, L, w, ph, t, i + j * 37 + geser]);
+    }
+  }
+  return hasil;
+}
+
+// Lengkungkan kelopak datar. mekar: 0 = kuncup, 1 = terbuka.
+function tekuk(x, y, [, , q, az, L, w, ph], mekar) {
+  let b = jepit(mekar * 1.7 - 0.7 * (1 - q));
+  b = b * b * (3 - 2 * b);
+  const r = PI / 180;
+  const pangkal = r * campur(88, 6 + 78 * q ** 0.75, b);
+  const ujung = r * campur(-72, -34 + 104 * q ** 1.15, b);
+  let beda = ujung - pangkal;
+  if (abs(beda) < 1e-3) beda = 1e-3;
+  const k = beda / L, a = pangkal + k * y, s = y / L, u = x / w;
+  const keriting = s * s * (0.35 + 0.65 * b) *
+    (0.052 * sin(4.2 * u + ph) + 0.016 * sin(9 * u + 2 * ph));
+  const rad = 0.02 + 0.13 * q + (cos(pangkal) - cos(a)) / k + cos(a) * keriting;
+  const tinggi = (sin(a) - sin(pangkal)) / k - sin(a) * keriting + 0.06 * u * u * s;
+  const putar = az + (x / max(abs(rad), 0.24)) * 0.85;
+  return [rad * cos(putar), rad * sin(putar), tinggi];
+}
+
+// ---- tujuh bunga dalam satu buket ----
+const LAJU = 0.62;     // waktu buket dibanding waktu lagu
+const BUNGA = [
+  [0, [0, 1.1, 0.76], [0, 0.05, 1], 0.6, 6, 0],
+  [1, [0.98, 1.52, 0.22], [0.62, 0.12, 0.8], 0.72, 8.25, 0.18],
+  [2, [-0.98, 1.48, 0.22], [-0.62, 0.1, 0.8], 0.72, 9, 0.18],
+  [0, [0.74, 2.34, 0.05], [0.45, 0.42, 0.8], 0.7, 10.5, 0.3],
+  [1, [-0.74, 2.3, 0.05], [-0.45, 0.4, 0.8], 0.7, 11.25, 0.3],
+  [2, [0, 1.98, 0.72], [0, 0.22, 1], 0.82, 12, 0.04],
+  [1, [0, 2.86, 0.05], [0, 0.55, 0.85], 0.66, 13.5, 0.3],
+].map(([model, at, arah, ukuran, detik, pucat]) => {
+  const z = satuan(arah), x = satuan(silang([0, 1, 0.01], z));
+  return { model, at, z, x, y: silang(z, x), ukuran, mulai: detik * LAJU, pucat };
+});
+const warnaKelopak = (sel, pucat) => {
+  let c = baur(PINK_TUA, PINK, halus(0.1, 0.62, sel[7]));
+  c = baur(c, PINK_MUDA, 0.75 * halus(0.62, 1, sel[7]));
+  c = baur(c, [1, 0.3, 0.62], pucat);
+  return c.map((v) => v * (0.86 + 0.14 * sin(sel[6] * 9)));
+};
+
+// ---- tempat mengumpulkan huruf ----
+class Kumpulan {
+  constructor(cw = 0.03, ch = 0.052) {
+    this.cw = cw; this.ch = ch; this.n = 0; this.id = 0;
+    this.P = []; this.U = []; this.V = []; this.C = [];
+  }
+  // laju + jarak: mengalir naik/turun. laju saja: mengapung pelan.
+  tambah(p, u, v, warna, o = {}, id = this.id++) {
+    this.P.push(p[0], p[1], p[2], o.huruf ? -id - 1 : id);
+    this.U.push(u[0], u[1], u[2], o.w1 ?? o.laju ?? 0);
+    this.V.push(v[0], v[1], v[2], o.w2 ?? o.jarak ?? 0);
+    this.C.push(warna[0], warna[1], warna[2], o.fase ?? (this.n * 0.61803) % 1);
+    this.n++;
+  }
+  // Tulis huruf di atas permukaan fn(u, v), u dan v dari 0 ke 1.
+  lembar(fn, lebar, tinggi, warna, o = {}) {
+    const k = o.skala ?? 1, e = 1e-3, awal = this.id;
+    const nv = max(2, round(tinggi / (this.ch * k)));
+    for (let j = 0; j < nv; j++) {
+      const v = (j + 0.5) / nv;
+      const l = typeof lebar === "function" ? lebar(v) : lebar;
+      const nu = max(3, round(l / (this.cw * k)));
+      for (let i = 0; i < nu; i++) {
+        const u = (i + 0.5) / nu;
+        if (o.ada && !o.ada(u, v)) continue;
+        const p = fn(u, v);
+        const a = kurang(fn(u + e, v), p).map((x) => (x / e / nu) * 0.56);
+        const b = kurang(fn(u, v + e), p).map((x) => (x / e / nv) * 0.56);
+        const c = typeof warna === "function" ? warna(u, v, p) : warna;
+        const oo = o.per ? { ...o, ...o.per(u, v, p) } : o;
+        this.tambah(p, a, b, c, oo, awal + i + j * 31);
+      }
+      this.id = max(this.id, awal + nu + j * 31);
+    }
+  }
+  bola([x, y, z], r, warna, o) {
+    this.lembar((u, v) => {
+      const a = u * 2 * PI, b = (v - 0.5) * PI;
+      return [x + r * cos(b) * sin(a), y + r * sin(b), z + r * cos(b) * cos(a)];
+    }, (v) => 2 * PI * r * cos((v - 0.5) * PI), PI * r, warna, o);
+  }
+  jantung([x, y, z], r, warna, o) {
+    this.lembar((u, v) => {
+      const a = -u * 2 * PI, b = (v - 0.5) * PI, c = cos(b) ** 0.8;
+      return [x + r * c * sin(a) ** 3 * -1,
+              y + (r * c * (13 * cos(a) - 5 * cos(2 * a) - 2 * cos(3 * a) - cos(4 * a))) / 15 + r * 0.1,
+              z + r * 0.52 * sin(b)];
+    }, (v) => 6.4 * r * cos((v - 0.5) * PI) ** 0.8, 2.2 * r, warna, o);
+  }
+  bintang(jumlah, warna, luas = 5, o = {}) {
+    const r = acak(77);
+    for (let i = 0; i < jumlah; i++) {
+      const s = 0.5 + r(), p = [(r() - 0.5) * 2 * luas, (r() - 0.45) * 1.7 * luas, -1.2 - r() * luas * 0.9];
+      this.tambah(p, [this.cw * 0.5 * s, 0, 0], [0, this.ch * 0.5 * s, 0],
+                  warna.map((c) => c * (0.25 + 0.75 * r())), { huruf: 1, laju: 0.05, ...o });
+    }
+  }
+}
+
+// ---- tangkai, pita, kertas, daun ----
+function pchip(xs, ys) {              // kurva mulus lewat semua titik
+  const n = xs.length, h = [], d = [], m = [];
+  for (let i = 0; i < n - 1; i++) { h[i] = xs[i + 1] - xs[i]; d[i] = (ys[i + 1] - ys[i]) / h[i]; }
+  m[0] = d[0]; m[n - 1] = d[n - 2];
+  for (let i = 1; i < n - 1; i++) {
+    if (d[i - 1] * d[i] <= 0) { m[i] = 0; continue; }
+    const a = 2 * h[i] + h[i - 1], b = h[i] + 2 * h[i - 1];
+    m[i] = (a + b) / (a / d[i - 1] + b / d[i]);
+  }
+  return (x) => {
+    x = jepit(x, xs[0], xs[n - 1]);
+    let i = 0; while (i < n - 2 && x > xs[i + 1]) i++;
+    const s = (x - xs[i]) / h[i], s2 = s * s, s3 = s2 * s;
+    return (2 * s3 - 3 * s2 + 1) * ys[i] + (s3 - 2 * s2 + s) * h[i] * m[i]
+         + (3 * s2 - 2 * s3) * ys[i + 1] + (s3 - s2) * h[i] * m[i + 1];
+  };
+}
+const tulis = (t) => 0.42 + 0.26 * t + 0.062 * max(t, 0) ** 3;   // panjang tangkai pertama
+const lahirDi = (s) => { let a = -1, b = 6; for (let i = 0; i < 24; i++) { const c = (a + b) / 2; tulis(c) < s ? a = c : b = c; } return a; };
+const KAKI = [[0, -1, 0], [-0.34, -0.96, 0.03], [0.34, -0.96, 0.03], [-0.18, -1, -0.08],
+              [0.18, -1, -0.08], [0.09, -0.98, 0.08], [-0.09, -0.98, -0.12]];
+const TANGKAI = BUNGA.map((b, i) => {
+  const k = KAKI[i], uj = b.at.map((v, j) => v - b.z[j] * 0.05);
+  const titik = [k, [k[0] * 0.08, 0, 0.02], [uj[0] * 0.62, uj[1] * 0.55, uj[2] * 0.45], uj];
+  const s = [0]; for (let j = 1; j < 4; j++) s[j] = s[j - 1] + hypot(...kurang(titik[j], titik[j - 1]));
+  const f = [0, 1, 2].map((a) => pchip(s, titik.map((p) => p[a])));
+  return { pj: s[3], titik: (x) => f.map((g) => g(x)) };
+});
+
+function rangkaian(k) {               // semua yang bukan kelopak
+  const isi = (lahir, w2) => (u, v) => ({ w1: lahir(u, v), w2 });
+  TANGKAI.forEach((g, i) => {
+    const R = 0.036, mulai = i > 2 ? BUNGA[i].mulai - 1.55 : 1.7 + 0.35 * i;
+    k.lembar((u, v) => {
+      const s = u * g.pj, T = satuan(kurang(g.titik(s + 0.01), g.titik(s - 0.01)));
+      const X = satuan(silang(T, [0, 0, 1])), Z = silang(X, T), a = v * 2 * PI, p = g.titik(s);
+      return p.map((c, j) => c + R * (cos(a) * Z[j] - sin(a) * X[j]));
+    }, g.pj * 1.4, 6 * k.ch, HIJAU, {
+      per: isi((u, v) => (i ? mulai + 1.4 * u : lahirDi(u * g.pj)) + 0.1 * sin(v * 40 + u * 190), i ? 0.2 : 0.04) });
+  });
+  const m = 2.75;                     // pita: dua simpul, satu ikatan, dua ekor
+  const corak = (u, v) => baur(PITA, [1, 0.8, 0.9], 0.8 * exp(-(((abs(v - 0.5) - 0.42) / 0.05) ** 2)));
+  for (const s of [-1, 1]) {
+    for (const d of [1, 0]) k.lembar((u, v) => {
+      u = s > 0 ? u : 1 - u;
+      const l = 0.1 + 0.2 * abs(u) ** 0.8;
+      return [s * 0.72 * max(0, sin(u * 1.5)) ** 0.9, (v - 0.5) * 2 * l * (d ? 1 : 0.86) + 0.07 * u,
+              0.13 + (d ? 0.2 : 0.03) * sin(u * 2.9) + 0.02 * sin(v * 19) * (1 - u)];
+    }, 0.95, 0.58, d ? corak : [0.62, 0.1, 0.3], { per: isi((u) => m + 0.9 * (s > 0 ? u : 1 - u), 0.4) });
+    k.lembar((v, u) => {
+      u = 1 - u;
+      const x = s * (0.06 + 0.3 * abs(u) ** 1.4) + 0.04 * sin(u * 7) * s, g = (v - 0.5) * (0.16 + 0.09 * u);
+      return [x + g, -0.05 - 0.98 * u - 0.14 * abs(v - 0.5) * u + g * s * 0.35, 0.2 + 0.06 * sin(u * 6 + s)];
+    }, 0.26, 1.15, (u, v) => corak(v, u), { per: isi((u, v) => m + 1.5 - v, 0.4) });
+  }
+  k.lembar((u, v) => { const a = (u - 0.5) * 3; return [0.115 * sin(a), (v - 0.5) * 0.23, 0.17 + 0.09 * cos(a)]; },
+           0.34, 0.26, [1, 0.55, 0.76], { per: isi((u) => m + 0.2 * u, 0.45) });
+  k.lembar((u, v) => {                // kertas pembungkus berlipit
+    const a = u * 2 * PI, r = 0.09 + 0.6 * abs(v) ** 1.15 + 0.035 * v * sin(a * 15);
+    return [r * sin(a), 0.02 + v * (0.98 + 0.05 * sin(a * 5)), r * 0.8 * cos(a) + 0.02];
+  }, 3.4, 1.4, (u) => baur([0.55, 0.05, 0.22], [1, 0.42, 0.62], 0.5 + 0.5 * sin(u * 30 * PI)),
+  { per: isi((u, v) => 5.3 + 1.5 * v, 0.4) });
+  [[0.45, 0.72, 0.35, 1, -0.25, 0.62], [-0.45, 0.72, 0.35, -1, -0.25, 0.66], [0.25, 0.6, 0.5, 0.55, -0.75, 0.4],
+   [-0.25, 0.6, 0.5, -0.5, -0.8, 0.36], [1, 1, 0, 1, -0.15, 0.6], [-1, 1, 0, -1, -0.1, 0.62],
+   [1.25, 1.95, -0.1, 1, 0.25, 0.55], [-1.25, 1.95, -0.1, -1, 0.2, 0.55]].forEach(([x, y, z, dx, dy, p], i) => {
+    const d = satuan([dx, dy, 0.25]), X = satuan(silang(d, [0, 0.2, 1])), N = silang(X, d);
+    k.lembar((u, v) => {
+      const s = (u - 0.5) * 2, w = p * 0.3 * sin(PI * jepit(v) ** 0.75);
+      const naik = 0.35 * abs(s) * w - 0.25 * v * v * p + 0.012 * sin(v * 40);
+      return [x, y, z].map((c, j) => c + d[j] * v * p + X[j] * s * w + N[j] * naik);
+    }, 0.5, p * 1.6, (u) => baur(HIJAU.map((c) => c * 0.85), [0.5, 1, 0.7], 0.6 * exp(-(((u - 0.5) / 0.05) ** 2))),
+    { per: isi((u, v) => 7.2 + 0.28 * i + 0.8 * v, 0.3) });
+  });
+}
+
+// ---- benua, digambar kasar dari ingatan ----
+const BENUA = `-168,66,-156,71,-128,70,-95,72,-82,68,-94,60,-82,55,-79,52,-77,60,-65,59,-56,52,-66,45,-70,42,-76,35,-81,31,-80,25,-83,29,-90,30,-97,27,-97,20,-91,18,-87,21,-88,16,-83,14,-82,9,-78,8,-85,11,-95,16,-105,20,-112,29,-115,31,-110,23,-117,33,-124,41,-124,48,-132,55,-150,60,-165,55,-158,59,-165,61
+-73,78,-55,70,-50,61,-43,60,-22,70,-18,80,-35,83,-60,82
+-78,8,-72,12,-60,9,-50,1,-35,-6,-39,-16,-48,-26,-57,-36,-65,-42,-69,-52,-74,-52,-73,-38,-70,-18,-81,-5
+-17,15,-16,22,-10,30,-6,35,10,37,20,32,32,31,43,11,51,11,40,-4,40,-15,35,-24,31,-30,20,-35,17,-29,12,-16,9,-1,9,4,-7,5
+-9,38,-9,43,-1,44,-4,48,8,54,11,57,6,59,5,62,15,69,28,71,42,67,60,69,72,73,105,78,140,73,180,69,178,63,163,60,157,51,155,58,140,59,140,53,130,43,129,36,126,35,125,40,121,39,122,31,118,24,108,21,109,12,105,9,100,13,103,2,98,9,97,17,91,22,87,20,80,15,77,8,73,19,67,25,57,26,48,30,56,25,59,22,45,13,39,21,34,29,36,36,27,37,26,41,40,41,38,46,30,46,28,42,22,37,19,41,13,45,18,40,15,38,9,44,3,42,-2,37
+-6,50,2,51,-1,56,-3,59,-7,57,-4,54
+130,31,136,33,141,35,143,43,146,44,140,43,137,37
+95,6,105,-2,107,-6,101,-4
+105,-6,115,-7,116,-9,106,-8
+109,1,117,7,119,1,116,-4,110,-3
+119,-6,119,1,125,2,122,-1,123,-5
+131,0,141,-2,151,-10,141,-10,133,-4
+119,18,123,18,127,7,122,8
+114,-22,122,-18,130,-12,136,-12,140,-17,143,-11,146,-19,153,-27,150,-37,140,-38,131,-32,116,-35
+172,-34,179,-38,175,-42,168,-47,167,-45,173,-41
+44,-16,50,-15,48,-25,44,-24
+-24,66,-14,66,-18,63`.split("\n").map((b) => b.split(",").map(Number));
+function darat(lon, lat) {
+  if (lat < -74) return true;
+  return BENUA.some((p) => {
+    let di = false;
+    for (let i = 0, j = p.length - 2; i < p.length; j = i, i += 2)
+      if ((p[i + 1] > lat) !== (p[j + 1] > lat) &&
+          lon < ((p[j] - p[i]) * (lat - p[i + 1])) / (p[j + 1] - p[i + 1]) + p[i]) di = !di;
+    return di;
+  });
+}
+
+// ---- bentuk setiap adegan ----
+function angka(k, baris, warna, sisi) {        // angka tebal tiga dimensi
+  const W = 480, H = 560, c = document.createElement("canvas");
+  c.width = W; c.height = H;
+  const g = c.getContext("2d", { willReadFrequently: true });
+  g.textAlign = "center"; g.textBaseline = "alphabetic";
+  baris.forEach((t, i) => {
+    g.font = "900 300px 'Arial Black', Impact, system-ui, sans-serif";
+    const m = g.measureText(t), sx = 420 / m.width, sy = 240 / m.actualBoundingBoxAscent;
+    g.setTransform(sx, 0, 0, sy, W / 2, 262 + i * 276);
+    g.fillText(t, 0, 0);
+  });
+  const px = g.getImageData(0, 0, W, H).data, S = 3.1 / H, D = 0.2;
+  const isi = (x, y) => {
+    const i = round(x / S + W / 2), j = round(H / 2 - y / S);
+    return i >= 0 && j >= 0 && i < W && j < H && px[(j * W + i) * 4 + 3] > 127;
+  };
+  const { cw, ch } = k, nz = max(2, round((2 * D) / cw));
+  for (let y = -1.6, b = 0; y < 1.6; y += ch, b++) for (let x = -1.35, i = 0; x < 1.35; x += cw, i++) {
+    if (!isi(x, y)) continue;
+    const id = i + b * 41, t = (y + 1.55) / 3.1, o = { fase: jepit(t * 0.8 + x * 0.07 + 0.1) };
+    k.tambah([x, y, D], [cw * 0.56, 0, 0], [0, ch * 0.56, 0], baur(warna[0], warna[1], t), o, id);
+    k.tambah([x, y, -D], [-cw * 0.56, 0, 0], [0, ch * 0.56, 0], sisi, o, id);
+    for (const s of [-1, 1]) {
+      if (!isi(x + s * cw, y)) for (let j = 0; j < nz; j++)
+        k.tambah([x + s * cw * 0.5, y, D - ((j + 0.5) / nz) * 2 * D], [0, 0, -s * cw * 0.56], [0, ch * 0.56, 0], sisi, o, id + j);
+      if (!isi(x, y + s * ch)) for (let j = 0; j < nz; j++)
+        k.tambah([x, y + s * ch * 0.5, D - ((j + 0.5) / nz) * 2 * D], [cw * 0.56, 0, 0], [0, 0, -s * cw * 0.56], sisi, o, id + j);
+    }
+  }
+}
+
+const GUNUNG = (x, z) => {
+  const puncak = (a, b, t, l) => t * exp(-((hypot(x - a, z - b) / l) ** 1.35));
+  const kasar = abs(sin(x * 5.1 + z * 3.3)) * 0.1 + abs(sin(x * 9.7 - z * 7.1 + 1)) * 0.055 + abs(sin(z * 13 + x * 4)) * 0.03;
+  const h = max(puncak(0, 0, 2.7, 0.72), puncak(-1.15, -0.35, 1.5, 0.5), puncak(1.1, -0.2, 1.75, 0.52), puncak(0.75, 0.55, 0.8, 0.4));
+  return -1.35 + h - kasar * jepit(h * 1.4);
+};
+
+const BENTUK = {
+  buket(k) {
+    const peony = PEONY;
+    BUNGA.forEach((b) => peony[b.model].forEach((s) => {
+      const e = 0.006, a = tekuk(s[0], s[1], s, 1);
+      const du = kurang(tekuk(s[0] + e, s[1], s, 1), a), dv = kurang(tekuk(s[0], s[1] + e, s, 1), a);
+      const ke = (v, f) => [0, 1, 2].map((j) => (v[0] * b.x[j] + v[1] * b.y[j] + v[2] * b.z[j]) * f * b.ukuran);
+      k.tambah(ke(a, 1).map((v, j) => v + b.at[j]), ke(du, (RAPAT.cw * 0.6) / e), ke(dv, (RAPAT.ch * 0.6) / e),
+               warnaKelopak(s, b.pucat), {}, s[8]);
+    }));
+    const r = new Kumpulan(RAPAT.cw * 0.86, RAPAT.ch * 0.86); rangkaian(r);
+    for (let i = 0; i < r.n; i++)
+      k.tambah(r.P.slice(i * 4, i * 4 + 3), r.U.slice(i * 4, i * 4 + 3), r.V.slice(i * 4, i * 4 + 3), r.C.slice(i * 4, i * 4 + 3), {}, r.P[i * 4 + 3]);
+  },
+  bumi(k) {
+    const R = 1.3;
+    k.bola([0, 0, 0], R, (u, v, p) => {
+      const lat = (v - 0.5) * 180, lon = ((u * 360 + 360) % 360) - 180;
+      return darat(lon, lat) ? baur([1, 0.1, 0.42], [1, 0.5, 0.72], 0.5 + 0.5 * sin(lon * 0.09) * sin(lat * 0.13)) : [0.02, 0.17, 0.3];
+    });
+    const kota = [[106, -6], [139, 35], [2, 48], [-74, 40], [-46, -23], [31, 30], [77, 28], [151, -33], [37, 55], [18, -33]]
+      .map(([a, b]) => { a = (a + 180) / 180 * PI; b = b / 180 * PI; return [cos(b) * sin(a), sin(b), cos(b) * cos(a)]; });
+    kota.forEach((b, i) => {            // garis sayang antar kota
+      const a = kota[(i * 3 + 1) % 10]; if (a === b) return;
+      const f = (u, v) => {
+        const m = satuan(baur(a, b, u)), t = R * (1.01 + 0.34 * sin(PI * jepit(u)));
+        const s = satuan(silang(a, b));
+        return m.map((c, j) => c * t + s[j] * (v - 0.5) * k.ch * 2);
+      };
+      k.lembar(f, 2.6, k.ch * 2, EMAS, { huruf: 1, per: (u) => ({ fase: jepit(u * 0.96) }) });
+    });
+    k.bintang(1500, [0.5, 0.8, 1]);
+  },
+  tahun26(k) { angka(k, ["20", "26"], [PINK, [1, 0.4, 0.64]], [0.42, 0.02, 0.17]); k.bintang(1500, PINK_MUDA); },
+  gunung(k) {
+    k.lembar((u, v) => { const x = (u - 0.5) * 3.7, z = 1.25 - v * 2.3; return [x, GUNUNG(x, z), z]; }, 3.9, 4.6,
+      (u, v, p) => {
+        const t = jepit((p[1] + 1.35) / 2.6), jalur = 0.62 * (1 - t) * sin(t * 15);
+        if (p[2] > 0 && t > 0.03 && abs(p[0] - jalur) < 0.035 + 0.02 * (1 - t)) return EMAS;
+        return baur(baur([0.13, 0.03, 0.2], [0.55, 0.1, 0.45], halus(0, 0.5, t)), [1, 0.88, 0.95], halus(0.55, 0.72, t + 0.05 * sin(p[0] * 21)));
+      }, { per: (u, v, p) => ({ fase: jepit((p[1] + 1.35) / 2.75) }) });
+    const y = GUNUNG(0, 0);
+    k.lembar((u, v) => [0.014 * sin(u * 6.28), y - 0.05 + v * 0.75, 0.014 * cos(u * 6.28)], 0.12, 0.75, PUTIH);
+    k.lembar((u, v) => [0.02 + u * 0.55, y + 0.36 + v * 0.33 - 0.05 * u, 0.06 * sin(u * 8) * u], 0.55, 0.34, MERAH, { skala: 0.8 });
+    k.bola([-0.85, 1.6, -1.2], 0.3, [1, 0.85, 0.7]);
+    k.bintang(2200, [1, 0.8, 0.95]);
+  },
+  payung(k) {
+    const R = 1.3, dasar = 0.35, tinggi = 0.95;
+    k.lembar((u, v) => {
+      const a = u * 2 * PI, s = abs(sin(a * 4)), r = R * cos((v * PI) / 2) * (1 - 0.06 * s * (1 - v));
+      return [r * sin(a), dasar + tinggi * sin((v * PI) / 2) + 0.11 * s * (1 - v) ** 3 - 0.02, r * cos(a)];
+    }, (v) => 2 * PI * R * max(0.03, cos((v * PI) / 2)), 1.75,
+    (u, v) => { const g = floor(u * 8) % 2; return baur(g ? PINK : [1, 0.72, 0.84], PINK_TUA, abs(sin(u * 8 * PI)) < 0.1 ? 0.7 : 0); });
+    k.lembar((u, v) => [0.026 * sin(u * 6.28), -0.95 + v * 2.42, 0.026 * cos(u * 6.28)], 0.17, 2.42, EMAS);
+    k.lembar((u, v) => {
+      const a = v * PI, c = u * 6.28, r = 0.15 + 0.03 * cos(c);
+      return [-0.15 + r * cos(-a), -0.95 + r * sin(-a), 0.03 * sin(c)];
+    }, 0.19, 0.5, EMAS);
+    k.jantung([0.42, -0.42, 0.25], 0.3, PINK); k.jantung([-0.4, -0.48, 0.25], 0.24, [1, 0.5, 0.7]);
+    const r = acak(9);
+    for (let i = 0; i < 1500; i++) {    // hujan, tidak ada yang masuk ke bawah payung
+      const x = (r() - 0.5) * 5, z = (r() - 0.6) * 4, d = hypot(x, z) < R * 0.98, ph = r(), l = 1.5 + r() * 0.7;
+      const y0 = d ? dasar + tinggi * sqrt(1 - (hypot(x, z) / R) ** 2) : -1.45, J = 3 - y0;
+      for (let j = 0; j < 7; j++) k.tambah([x, y0, z], [k.cw * 0.5, 0, 0], [0, k.ch * 0.5, 0],
+        [0.3, 0.62, 1].map((c) => c * (0.25 + 0.1 * j)), { huruf: 1, laju: -l, jarak: J, fase: (ph + (j * k.ch) / J) % 1 }, i * 17 + j);
+    }
+    k.lembar((u, v) => { const a = u * 2 * PI, q = 0.25 + v * 2.2; return [q * sin(a), -1.45, q * cos(a)]; },
+      (v) => 6.28 * (0.25 + v * 2.2) * 0.6, 1.6, (u, v) => [0.12, 0.28, 0.55].map((c) => c * (0.35 + 0.9 * max(0, sin(v * 34)))),
+      { huruf: 1, per: (u, v) => ({ fase: (v * 3) % 1 }) });
+  },
+  mahkota(k) {
+    const N = 8, puncak = (a) => { const s = abs(((a * N) % 1) - 0.5) * 2; return 0.02 + 0.92 * (1 - s) ** 1.25; };
+    const jari = (y) => 1.02 + 0.2 * (y + 0.6);
+    k.lembar((u, v) => { const a = u * 2 * PI, y = -0.6 + v * 1.56, r = jari(y); return [r * sin(a), y, r * cos(a)]; }, 6.9, 1.56,
+      (u, v) => {
+        const y = -0.6 + v * 1.56, tepi = puncak(u) - y;
+        if (y < -0.53 || (y > -0.2 && y < -0.13) || tepi < 0.07) return [1, 0.88, 0.45];
+        return baur([0.95, 0.42, 0.05], EMAS, halus(-0.5, 0.8, y));
+      }, { ada: (u, v) => { const y = -0.6 + v * 1.56; return y < -0.13 || y < puncak(u); }, per: (u) => ({ fase: u }) });
+    for (let i = 0; i < N; i++) {
+      const a = ((i + 0.5) / N) * 2 * PI, b = (i / N) * 2 * PI, r = jari(0.98), q = jari(-0.36) + 0.01;
+      k.bola([r * sin(a), 1.0, r * cos(a)], 0.1, [1, 0.9, 0.6], { skala: 0.8 });
+      k.bola([q * sin(a), -0.36, q * cos(a)], 0.115, [MERAH, BIRU][i % 2], { skala: 0.8 });
+      k.bola([q * sin(b), -0.36, q * cos(b)], 0.06, PUTIH, { skala: 0.7 });
+    }
+    k.lembar((u, v) => { const a = u * 2 * PI, b = (v * PI) / 2, r = 0.97 * cos(b) * (1 + 0.05 * sin(a * 8)); return [r * sin(a), -0.5 + 0.78 * sin(b), r * cos(a)]; },
+      (v) => 6.1 * max(0.05, cos((v * PI) / 2)), 1.4, (u) => baur([0.4, 0, 0.1], [0.85, 0.03, 0.2], 0.5 + 0.5 * sin(u * 16 * PI)));
+    k.jantung([0, 0.44, 0], 0.17, MERAH, { skala: 0.8 });
+    k.bintang(1800, EMAS);
+  },
+  hati(k) {
+    k.jantung([0, 0, 0], 1.3, (u, v, p) => baur([0.85, 0, 0.2], [1, 0.35, 0.62], halus(-1.2, 1.4, p[1] + p[0] * 0.4)),
+      { per: (u, v, p) => ({ fase: jepit(hypot(p[0], p[1]) / 1.7) }) });
+    for (const [r, m, w] of [[1.75, 0.35, PINK_MUDA], [2.0, -0.28, [1, 0.8, 0.88]]]) k.lembar((u, v) => {
+      const a = u * 2 * PI; return [r * sin(a), r * sin(a) * m + (v - 0.5) * k.ch * 3 + 0.1, r * cos(a)];
+    }, 6.28 * r, k.ch * 3, w, { huruf: 1, per: (u) => ({ fase: u }) });
+    k.bintang(1500, PINK_MUDA);
+  },
+  tahun27(k) { angka(k, ["20", "27"], [[1, 0.42, 0.1], [1, 0.88, 0.5]], [0.5, 0.12, 0.03]); k.bintang(1500, EMAS); },
+  roket(k) {
+    const jari = (y) => (y > 0.35 ? 0.4 * sqrt(max(0, 1 - ((y - 0.35) / 1.1) ** 1.7)) : 0.4 - 0.13 * ((0.35 - y) / 1.2) ** 2);
+    k.lembar((u, v) => { const a = u * 2 * PI, y = -0.85 + v * 2.29, r = jari(y); return [r * sin(a), y, r * cos(a)]; },
+      (v) => 6.28 * max(0.03, jari(-0.85 + v * 2.29)), 2.5, (u, v) => {
+        const y = -0.85 + v * 2.29;
+        return y > 0.86 ? PINK : y < -0.62 ? [0.6, 0.1, 0.3] : abs(y + 0.25) < 0.06 ? PINK : [1, 0.86, 0.92];
+      });
+    k.bola([0, 0.4, 0.28], 0.2, [0.25, 0.75, 1], { skala: 0.8 });
+    k.lembar((u, v) => { const a = u * 6.28, b = v * 6.28, r = 0.2 + 0.035 * cos(b); return [r * sin(a), 0.4 + r * cos(a), 0.385 + 0.035 * sin(b)]; }, 1.3, 0.22, EMAS, { skala: 0.8 });
+    for (let i = 0; i < 4; i++) {
+      const a = (i / 4) * 2 * PI + 0.78;
+      k.lembar((u, v) => {
+        const r = 0.3 + u * 0.46, y = -0.98 + v * (0.78 - 0.45 * u) - 0.22 * u;
+        return [r * sin(a), y, r * cos(a)];
+      }, 0.48, 0.8, MERAH);
+    }
+    k.lembar((u, v) => { const a = u * 2 * PI, r = 0.24 * sin(PI * (0.16 + 0.84 * (1 - v))) + 0.01; return [r * sin(a), -0.86 - (1 - v) * 0.75, r * cos(a)]; },
+      1.2, 0.9, (u, v) => baur([1, 0.25, 0.03], [1, 0.95, 0.6], v), { per: (u, v) => ({ fase: v }) });
+    const r = acak(4);
+    for (let i = 0; i < 9000; i++) {    // api
+      const a = r() * 6.28, q = 0.3 * sqrt(r());
+      k.tambah([q * sin(a), -2.9, q * cos(a)], [k.cw * 0.6, 0, 0], [0, k.ch * 0.6, 0], baur([1, 0.2, 0.05], [1, 0.8, 0.3], r()),
+               { huruf: 1, laju: -1.6 - r() * 1.6, jarak: 1.9, fase: r() }, i);
+    }
+    for (let i = 0; i < 500; i++) {     // bintang yang terlewati
+      const x = (r() - 0.5) * 7, z = -0.6 - r() * 3.5, ph = r(), l = 1.2 + r() * 1.6;
+      for (let j = 0; j < 6; j++) k.tambah([x, -4, z], [k.cw * 0.5, 0, 0], [0, k.ch * 0.5, 0],
+        [0.75, 0.8, 1].map((c) => c * (0.15 + 0.13 * j)), { huruf: 1, laju: -l, jarak: 8, fase: (ph + ((5 - j) * k.ch) / 8) % 1 }, i * 13 + j);
+    }
+  },
+  lentera(k) {
+    const r = acak(21);
+    for (let i = 0; i < 30; i++) {
+      const d = i < 3 ? 0 : r();
+      const x = i < 3 ? [-0.8, 0.62, -0.1][i] : (r() - 0.5) * (3 + 3.4 * d), z = i < 3 ? [0.4, 0.7, -0.1][i] : -0.4 - d * 3.2;
+      const y = i < 3 ? [-0.2, 0.3, 1.25][i] : -0.75 + r() * 3.1, s = i < 3 ? [0.27, 0.32, 0.24][i] : 0.17 + r() * 0.08, f = r();
+      const o = { laju: 0.32, fase: f }, w = baur([1, 0.3, 0.06], [1, 0.16, 0.32], r());
+      k.lembar((u, v) => {
+        const a = u * 2 * PI, q = s * (0.45 + 0.55 * sin(PI * (0.04 + 0.6 * v))) * (1 + 0.03 * cos(a * 8));
+        return [x + q * sin(a), y + (v - 0.5) * s * 2.3, z + q * cos(a)];
+      }, 5.8 * s, 2.4 * s, (u, v) => (v < 0.05 || v > 0.95 ? [0.6, 0.1, 0.05] : baur([1, 0.9, 0.55], w, halus(0, 0.85, v))), o);
+      k.lembar((u, v) => { const a = u * 2 * PI, q = s * 0.7 * cos((v * PI) / 2); return [x + q * sin(a), y + s * 1.15 + s * 0.3 * sin((v * PI) / 2), z + q * cos(a)]; },
+        (v) => 4.4 * s * max(0.1, cos((v * PI) / 2)), 0.8 * s, w.map((c) => c * 0.8), o);
+      k.jantung([x, y, z + s * 1.0], s * 0.24, MERAH, { ...o, skala: 0.7 });
+    }
+    k.lembar((u, v) => { const z = 1.4 - v * 6; return [(u - 0.5) * 8, -1.35 + 0.03 * sin(z * 9 + u * 30), z]; }, 6, 2.4,
+      (u, v) => { const g = max(0, sin(u * 34 + sin(v * 60) * 1.4) * sin(v * 47)); return baur([0.16, 0.04, 0.08], [1, 0.42, 0.12], g * g * (1 - 0.6 * v)); },
+      { huruf: 1, laju: 0.06 });
+    k.bintang(1500, [1, 0.75, 0.5]);
+  },
+  kita(k) {
+    const g = (t) => { const s = 1 + sin(t) ** 2; return [(1.55 * cos(t)) / s, (1.75 * sin(t) * cos(t)) / s, 0.24 * sin(t)]; };
+    k.lembar((u, v) => {
+      const t = u * 2 * PI, T = satuan(kurang(g(t + 0.01), g(t - 0.01))), X = satuan(silang(T, [0, 0, 1])), Z = silang(X, T), a = v * 2 * PI, p = g(t);
+      return p.map((c, j) => c + 0.15 * (cos(a) * Z[j] - sin(a) * X[j]));
+    }, 8.2, 0.94, (u, v) => { const b = 0.5 - 0.5 * cos(u * 2 * PI); return baur(baur(PINK, [0.75, 0.35, 1], halus(0, 0.5, b)), BIRU, halus(0.5, 1, b)); },
+    { per: (u) => ({ fase: u }) });
+    k.jantung([0.84, -0.02, 0], 0.27, PINK); k.jantung([-0.84, -0.02, 0], 0.27, BIRU);
+    k.bintang(2200, [0.85, 0.75, 1]);
+  },
+};
+BENTUK.akhir = BENTUK.buket;
+
+// ---- alur cerita (detik, mengikuti musik) ----
+// setengah lebar & tinggi bentuk, tengah, sudut naik, warna asap, gerak
+const ayun = (t) => ({ ry: 0.42 * sin(t * 0.32) });
+const ketuk = (t) => { const b = (t / 1.5) % 1; return exp(-b * 9) + 0.6 * exp(-(((b - 0.22) / 0.06) ** 2)); };
+const ADEGAN = [
+  { id: "buket", mulai: 0, luas: [1.75, 2.35], y: 1.18, naik: 0.03, asap: [0.62, 0.1, 0.27], gerak: () => ({}) },
+  { id: "bumi", mulai: 27, luas: [1.55, 1.6], y: 0, naik: 0.12, asap: [0.05, 0.28, 0.42], gerak: (t) => ({ ry: -3.3 - (t - 27) * 0.15 }) },
+  { id: "tahun26", mulai: 42, luas: [1.45, 1.68], y: 0, naik: 0.05, asap: [0.55, 0.08, 0.28], gerak: ayun },
+  { id: "gunung", mulai: 57, luas: [1.72, 1.85], y: 0.3, naik: 0.2, asap: [0.3, 0.12, 0.42], gerak: (t) => ({ ry: 0.45 * sin((t - 57) * 0.2 - 0.6) }) },
+  { id: "payung", mulai: 78, luas: [1.5, 1.6], y: 0.02, naik: 0.12, asap: [0.08, 0.2, 0.42], gerak: (t) => ({ ry: 0.3 * sin(t * 0.3) }) },
+  { id: "mahkota", mulai: 99, luas: [1.55, 1.3], y: 0.18, naik: 0.24, asap: [0.5, 0.26, 0.05], gerak: (t) => ({ ry: t * 0.32, y: 0.05 * sin(t) }) },
+  { id: "hati", mulai: 123, luas: [1.8, 1.65], y: 0, naik: 0.06, asap: [0.66, 0.05, 0.22], gerak: (t) => ({ ry: 0.4 * sin(t * 0.45), s: 0.96 + 0.09 * ketuk(t) }) },
+  { id: "tahun27", mulai: 144, luas: [1.45, 1.68], y: 0, naik: 0.05, asap: [0.5, 0.24, 0.06], gerak: ayun },
+  { id: "roket", mulai: 165, luas: [1.35, 1.85], y: -0.2, naik: 0.02, asap: [0.2, 0.18, 0.5], gerak: (t) => ({ ry: 0.75 * sin(t * 0.45), rz: -0.13 + 0.04 * sin(t * 0.8), x: 0.012 * sin(t * 41), y: 0.07 * sin(t * 1.3) }) },
+  { id: "lentera", mulai: 186, luas: [1.4, 1.75], y: 0.35, naik: 0.03, asap: [0.5, 0.18, 0.06], gerak: (t) => ({ ry: 0.14 * sin(t * 0.3), y: 0.006 * (t - 198) }) },
+  { id: "kita", mulai: 210, luas: [1.75, 1.0], y: 0, naik: 0.06, asap: [0.36, 0.16, 0.5], gerak: (t) => ({ ry: 0.4 * sin(t * 0.4) }) },
+  { id: "akhir", mulai: 231, luas: [1.75, 2.35], y: 1.18, naik: 0.03, asap: [0.62, 0.1, 0.27], gerak: (t) => ({ ry: 0.3 * sin((t - 231) * 0.3) }) },
+];
+const TAMAT = 264, PINDAH = 3;          // lama cerita, lama perpindahan bentuk
+ADEGAN.forEach((a, i) => { a.akhir = ADEGAN[i + 1]?.mulai ?? TAMAT; });
+
+// ---- WebGL ----
+const layar = $("layar");
+const gl = layar.getContext("webgl2", { alpha: false, antialias: false, powerPreference: "high-performance" });
+const UMUM = `#version 300 es
+precision highp float; precision highp int; precision highp sampler2D;
+float hs(float n){ return fract(sin(n * 12.9898) * 43758.5453); }
+`;
+const HURUF_VS = `
+uniform vec3 uMata; uniform mat3 uR; uniform vec2 uGeser; uniform float uAsp, uT; uniform vec3 uUbin;
+out vec2 vUv; flat out vec4 vC; flat out float vIsi;
+// satu huruf: cahaya dari kiri atas, dua sisi, dan kilau di tepi
+void huruf(vec3 P, vec3 U, vec3 V, vec3 C, float gid, float baru, float isi, vec3 panas){
+  vec2 c = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2. - 1.;
+  vec3 N = cross(U, V); float nn = length(N);
+  if (nn < 1e-9) { gl_Position = vec4(2., 2., 2., 1.); return; }
+  N /= nn;
+  vec3 d = P - uMata;
+  float hadap = -dot(N, d) / length(d), sisi = sign(hadap), lam = dot(N, vec3(-.42, .70, .58)) * sisi;
+  float terang = .52 + .78 * max(lam, 0.) + .2 * max(-lam, 0.) + .22 * abs(hadap);
+  float tepi = .22 * pow(1. - abs(hadap), 3.);
+  if (gid < 0.) { terang = 1.; tepi = 0.; isi = -1.; gid = -gid - 1.; }
+  vC = vec4(mix(C * terang + tepi * vec3(1., .3, .6), panas, baru), baru);
+  vIsi = isi;
+  d += U * c.x + V * c.y;
+  vec3 q = uR * d;
+  gl_Position = vec4(4.4 * q.x / uAsp + uGeser.x * q.z, 4.4 * q.y + uGeser.y * q.z, (q.z * 60.1 - 6.) / 59.9, q.z);
+  gid = mod(gid, uUbin.x);
+  vec2 sel = vec2(mod(gid, uUbin.y), floor(gid / uUbin.y));
+  vUv = (sel + mix(vec2(.03, .01), vec2(.97, .99), vec2(c.x, -c.y) * .5 + .5)) / uUbin.yz;
+}`;
+const HURUF_FS = `
+uniform sampler2D uHuruf; in vec2 vUv; flat in vec4 vC; flat in float vIsi; out vec4 o;
+void main(){
+  float g = texture(uHuruf, vUv, -.5).r;
+  if (vIsi < 0.) { if (g < .22) discard; o = vec4(sqrt(clamp(vC.rgb * (.3 + .8 * g) * .5, 0., 1.)), 1.); return; }
+  if (vC.a > .35 && g < .3) discard;
+  o = vec4(sqrt(clamp(vC.rgb * mix(vIsi, 1.42, g) * .5, 0., 1.)), 1.);
+}`;
+const LAHIR = `float s = 1. - pow(1. - min(umur, 1.), 3.), baru = exp(-1.6 * max(umur - .2, 0.));
+  P += normalize(cross(U, V) + 1e-12) * (1. - s) * (.02 + .1 * hs(float(gl_InstanceID)));
+  huruf(P, U * s, V * s, C, G, baru, isi, vec3(1.5, .62, .8));`;
+const KELOPAK_VS = `
+layout(location=0) in vec4 a0; layout(location=1) in vec4 a1; layout(location=2) in vec2 a2; layout(location=3) in vec4 a3;
+uniform mat3 uM[7]; uniform vec3 uAt[7]; uniform vec4 uB[7]; uniform vec2 uSel; uniform float uTi;
+vec3 tekuk(vec2 p, float mekar){
+  float q = a0.z, L = a1.x, w = a1.y, ph = a1.z, r = .0174533;
+  float b = clamp(mekar * 1.7 - .7 * (1. - q), 0., 1.); b = b * b * (3. - 2. * b);
+  float pk = r * mix(88., 6. + 78. * pow(q, .75), b), uj = r * mix(-72., -34. + 104. * pow(q, 1.15), b);
+  float bd = uj - pk; if (abs(bd) < 1e-3) bd = 1e-3;
+  float k = bd / L, a = pk + k * p.y, s = p.y / L, u = p.x / w;
+  float kr = s * s * (.35 + .65 * b) * (.052 * sin(4.2 * u + ph) + .016 * sin(9. * u + 2. * ph));
+  float rad = .02 + .13 * q + (cos(pk) - cos(a)) / k + cos(a) * kr;
+  float ti = (sin(a) - sin(pk)) / k - sin(a) * kr + .06 * u * u * s;
+  float pt = a0.w + p.x / max(abs(rad), .24) * .85;
+  return vec3(rad * cos(pt), rad * sin(pt), ti);
+}
+void main(){
+  int i = int(a2.y); vec4 b = uB[i];               // ukuran, mekar, mulai
+  float umur = (uTi - b.z - .45 * a1.w - .25 * a1.z / 6.28) / .45;
+  if (umur <= 0.) { gl_Position = vec4(2., 2., 2., 1.); return; }
+  vec3 p = tekuk(a0.xy, b.y), e = vec3(.006, 0., 0.);
+  vec3 U = uM[i] * (tekuk(a0.xy + e.xy, b.y) - p) / .006 * uSel.x * .6 * b.x;
+  vec3 V = uM[i] * (tekuk(a0.xy + e.yx, b.y) - p) / .006 * uSel.y * .6 * b.x;
+  vec3 P = uAt[i] + uM[i] * p * b.x, C = a3.rgb; float isi = .52, G = a2.x;
+  ${LAHIR}
+}`;
+const TETAP_VS = `
+layout(location=0) in vec4 aP; layout(location=1) in vec4 aU; layout(location=2) in vec4 aV; layout(location=3) in vec4 aC;
+uniform float uTi;
+void main(){
+  float umur = (uTi - aU.w) / .45, isi = aV.w, G = aP.w;
+  if (umur <= 0.) { gl_Position = vec4(2., 2., 2., 1.); return; }
+  vec3 P = aP.xyz, U = aU.xyz, V = aV.xyz, C = aC.rgb;
+  ${LAHIR}
+}`;
+// Perpindahan: huruf yang sama terbang dari bentuk A ke bentuk B.
+const PINDAH_VS = `
+layout(location=0) in vec4 aP; layout(location=1) in vec4 aU; layout(location=2) in vec4 aV; layout(location=3) in vec4 aC;
+layout(location=4) in vec4 bP; layout(location=5) in vec4 bU; layout(location=6) in vec4 bV; layout(location=7) in vec4 bC;
+uniform mat3 uMA, uMB; uniform vec3 uOA, uOB; uniform float uK, uDenyut;
+void hidup(inout vec3 P, inout vec3 U, inout vec3 V, float laju, float jarak, float fase){
+  laju *= 4.; jarak *= 10.;
+  if (jarak > .01) {
+    float f = fract(fase + laju * uT / jarak);
+    P.y += f * jarak; float k = smoothstep(0., .06, f) * smoothstep(1., .85, f); U *= k; V *= k;
+  } else if (laju > .001) P += laju * vec3(.25 * sin(uT * .5 + fase * 40.), .35 * sin(uT * .8 + fase * 6.28), 0.);
+}
+void main(){
+  float id = float(gl_InstanceID), h = hs(floor(id / 12.) + 3.);
+  vec3 PA = aP.xyz, UA = aU.xyz * .25, VA = aV.xyz * .25, PB = bP.xyz, UB = bU.xyz * .25, VB = bV.xyz * .25;
+  hidup(PA, UA, VA, aU.w, aV.w, aC.a); hidup(PB, UB, VB, bU.w, bV.w, bC.a);
+  PA = uMA * PA + uOA; PB = uMB * PB + uOB; UA = uMA * UA; VA = uMA * VA; UB = uMB * UB; VB = uMB * VB;
+  float e = clamp(uK * 1.9 - .9 * (.65 * h + .35 * hs(id)), 0., 1.); e = e * e * (3. - 2. * e);
+  float g = sin(3.14159 * e);
+  vec3 P = mix(PA, PB, e), U = mix(UA, UB, e), V = mix(VA, VB, e);
+  float a = g * (.4 + 1.5 * h), c = cos(a), s = sin(a);
+  mat3 R = mat3(c, 0., -s, 0., 1., 0., s, 0., c);
+  P = R * P; U = R * U; V = R * V;
+  P += g * .55 * (.4 + h) * vec3(sin(P.y * 2.1 + uT + h * 9.), sin(P.z * 1.9 + P.x * 1.4 + uT * .8), cos(P.x * 1.7 - uT + h * 5.));
+  vec4 C = e < .5 ? aC : bC; vec3 w = mix(aC.rgb, bC.rgb, e);
+  float d = pow(max(cos(6.28318 * (C.a - uT * .22)), 0.), 26.) * uDenyut * (1. - g);
+  huruf(P, U, V, w * (1. + .7 * d) + .06 * d, e < .5 ? aP.w : bP.w, g * .62, .52, w * 1.3 + vec3(.35, .12, .22));
+}`;
+const LAYAR_VS = `void main(){ vec2 p = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 4. - 1.; gl_Position = vec4(p, 0., 1.); }`;
+const ASAP_FS = `
+uniform sampler2D uHuruf; uniform vec3 uUbin, uWarna; uniform vec2 uUk; uniform float uT, uSel, uKuat; out vec4 o;
+float n2(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+  #define H(a) fract(sin(dot(i + a, vec2(127.1, 311.7))) * 43758.5453)
+  return mix(mix(H(vec2(0)), H(vec2(1,0)), f.x), mix(H(vec2(0,1)), H(vec2(1)), f.x), f.y); }
+void main(){
+  vec2 sel = vec2(uSel, uSel * 1.8), c = floor(gl_FragCoord.xy / sel), f = fract(gl_FragCoord.xy / sel);
+  vec2 p = c * sel / uUk.y * 3.;
+  vec2 w = vec2(n2(p * .9 + uT * .05), n2(p * .9 + 7. - uT * .04)) * 2.6;
+  float v = n2(p + w + uT * .04) * .65 + n2(p * 2.1 - w + 3.) * .35;
+  float badan = smoothstep(.52, .62, v), rim = exp(-pow((v - .545) / .028, 2.));
+  float gid = mod(c.x + c.y * 53., uUbin.x);
+  vec2 uv = (vec2(mod(gid, uUbin.y), floor(gid / uUbin.y)) + vec2(f.x, 1. - f.y)) / uUbin.yz;
+  float g = texture(uHuruf, uv).r;
+  o = vec4(sqrt(clamp(mix(uWarna, uWarna * .4 + .42, rim * .7) * (badan * .24 + rim * .6) * (.08 + g) * uKuat * .5, 0., 1.)), 1.);
+}`;
+const KEMBANG_VS = `
+uniform vec3 uMata, uPusat, uWarna; uniform mat3 uR; uniform vec2 uGeser; uniform float uAsp, uUmur, uBenih, uPx, uJenis, uBesar;
+out vec4 vC;
+void main(){
+  float i = float(gl_VertexID), a = hs(i + uBenih) * 6.28318, z = hs(i * 1.7 + uBenih) * 2. - 1., r = .75 + .25 * hs(i * 2.3);
+  vec3 d = vec3(sqrt(1. - z * z) * vec2(cos(a), sin(a)), z) * r;
+  if (uJenis > .5) { float s = sin(a), c = cos(a); vec2 h = vec2(s * s * s, (13. * c - 5. * cos(2. * a) - 2. * cos(3. * a) - cos(4. * a)) / 16.);
+    d = transpose(uR) * vec3(h * (.8 + .2 * hs(i)), .1 * z); }
+  float jejak = mod(i, 5.) * .045, u = max(uUmur - jejak, 0.);
+  vec3 P = uPusat + d * uBesar * (1. - exp(-2.4 * u)) / 1. - vec3(0., .16 * u * u, 0.);
+  vec3 q = uR * (P - uMata);
+  gl_Position = vec4(4.4 * q.x / uAsp + uGeser.x * q.z, 4.4 * q.y + uGeser.y * q.z, 0., q.z);
+  float pudar = exp(-.85 * u) * (1. - mod(i, 5.) * .17) * step(.001, u) * (.7 + .3 * sin(uUmur * 30. + i));
+  vC = vec4(mix(uWarna, vec3(1.), .55 * exp(-4. * u)), pudar);
+  gl_PointSize = uPx * (.15 - .02 * mod(i, 5.)) / q.z;
+}`;
+const KEMBANG_FS = `in vec4 vC; out vec4 o; void main(){ float r = length(gl_PointCoord - .5) * 2.; o = vec4(vC.rgb * min(vC.a * 3., 1.) * exp(-r * r * 4.5) * step(r, 1.), 1.); }`;
+const GUGUR_VS = `
+uniform vec3 uMata, uW1, uW2, uUbin; uniform mat3 uR; uniform vec2 uGeser, uLuas; uniform float uAsp, uT, uJml, uTengah;
+out vec2 vP; out vec2 vUv; flat out vec3 vC;
+void main(){
+  float i = float(gl_InstanceID), h = hs(i + 1.), h2 = hs(i * 1.9 + 2.), h3 = hs(i * 3.1 + 5.);
+  vec2 c = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2. - 1.; vP = c;
+  float H = uLuas.y * 2.6, y = H * .5 - mod(uT * (.45 + .4 * h) + h2 * H, H), a = uT * (1.2 + h) + h * 40., b = uT * (.9 + h2) + h3 * 40.;
+  vec3 P = vec3((h3 - .5) * uLuas.x * 2.8 + .2 * sin(uT + h * 20.), y + uTengah, -1.2 + 2.6 * hs(i * 5.3));
+  vec3 X = normalize(vec3(cos(a), .3 * sin(b), sin(a))), Y = normalize(cross(vec3(sin(b), .3, cos(b)), X)), Z = cross(X, Y);
+  float s = (.05 + .05 * h2) * smoothstep(0., .15, uJml - i / 90.);
+  P += (X * c.x + Y * c.y * 1.2 + Z * .5 * (c.x * c.x + c.y * c.y)) * s;
+  vec3 q = uR * (P - uMata);
+  gl_Position = vec4(4.4 * q.x / uAsp + uGeser.x * q.z, 4.4 * q.y + uGeser.y * q.z, (q.z * 60.1 - 6.) / 59.9, q.z);
+  vC = mix(uW1, uW2, h2) * (.55 + .6 * abs(Z.z)); vUv = (c * .5 + .5) * 5. + floor(vec2(h, h3) * 30.);
+}`;
+const GUGUR_FS = `
+uniform sampler2D uHuruf; uniform vec3 uUbin; in vec2 vP; in vec2 vUv; flat in vec3 vC; out vec4 o;
+void main(){
+  float w = sqrt(max(0., 1. - pow((vP.y - .15) / (vP.y > .15 ? .85 : 1.15), 2.))) * (vP.y < .15 ? mix(.35, 1., (vP.y + 1.) / 1.15) : 1.);
+  if (abs(vP.x) > w) discard;
+  vec2 c = floor(vUv), f = fract(vUv); float g = mod(c.x + c.y * 31., uUbin.x);
+  float t = texture(uHuruf, (vec2(mod(g, uUbin.y), floor(g / uUbin.y)) + vec2(f.x, 1. - f.y)) / uUbin.yz).r;
+  o = vec4(sqrt(clamp(vC * (.6 + .8 * t) * .5, 0., 1.)), 1.);
+}`;
+const AMBIL_FS = `uniform sampler2D uA; uniform vec2 uUk; out vec4 o;
+void main(){ vec2 p = gl_FragCoord.xy / uUk, d = .25 / uUk; vec3 s = vec3(0.);
+  for (int i = 0; i < 4; i++) { vec3 c = texture(uA, p + d * vec2(i & 1, i >> 1) * 2. - d).rgb; s += max(c * c * 2. - .3, 0.); }
+  o = vec4(sqrt(s * .125), 1.); }`;
+const KABUR_FS = `uniform sampler2D uA; uniform vec2 uArah; out vec4 o;
+void main(){ vec2 z = vec2(textureSize(uA, 0)), p = gl_FragCoord.xy / z; vec3 s = vec3(0.); float w = 0.;
+  for (int i = -6; i <= 6; i++) { float k = exp(-float(i * i) * .07); vec3 c = texture(uA, p + uArah * float(i) / z).rgb; s += c * c * k; w += k; }
+  o = vec4(sqrt(s / w), 1.); }`;
+const AKHIR_FS = `
+uniform sampler2D uA, uZ, uK1, uK2; uniform vec2 uUk; uniform float uPudar, uSapu, uT, uKilat; out vec4 o;
+float jauh(vec2 p){ return 6. / (60.1 - 59.9 * (texture(uZ, p).r * 2. - 1.)); }
+void main(){
+  vec2 p = gl_FragCoord.xy / uUk; vec3 c = texture(uA, p).rgb; c = c * c * 2.;
+  float z = jauh(p);
+  if (z < 40.) {                                    // celah dibuat lebih gelap
+    float g = 0., n = hs(dot(gl_FragCoord.xy, vec2(.13, .71)));
+    for (int i = 0; i < 10; i++) { float a = float(i) * 2.4 + n * 6.28, r = (.006 + .0032 * float(i)) * 9. / z;
+      g += clamp(z - jauh(p + vec2(cos(a) * uUk.y / uUk.x, sin(a)) * r) - .012, 0., .16) ; }
+    c *= exp(-.95 * g) * 1.12;
+    c *= 1. + .6 * exp(-pow((p.y + p.x * .3 - uSapu) / .07, 2.));
+  }
+  vec3 a = texture(uK1, p).rgb, b = texture(uK2, p).rgb; c += a * a * .95 + b * b * 1.15;
+  float l = dot(c, vec3(.333)); c = max(l + (c - l) * 1.12, 0.);
+  c += uKilat * vec3(1., .8, .7);
+  c *= 1. - .5 * smoothstep(.45, .95, length((p - .5) * vec2(1., 1.05)) * 1.25);
+  vec3 lebih = max(c - 1., 0.); c = min(c, 1.) + .16 * (lebih.r + lebih.g + lebih.b);
+  o = vec4(c * uPudar + (hs(dot(gl_FragCoord.xy, vec2(.37, .17)) + uT) - .5) / 255., 1.);
+}`;
+
+function program(vs, fs) {
+  const p = gl.createProgram();
+  for (const [j, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+    const h = gl.createShader(j); gl.shaderSource(h, UMUM + s); gl.compileShader(h);
+    if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(h));
+    gl.attachShader(p, h);
+  }
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p));
+  const u = {};
+  for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) {
+    const n = gl.getActiveUniform(p, i).name.replace("[0]", ""); u[n] = gl.getUniformLocation(p, n);
+  }
+  return { p, u };
+}
+function isi(g, nilai) {                // kirim nilai ke shader sesuai panjangnya
+  for (const n in nilai) {
+    const l = g.u[n], v = nilai[n]; if (!l) continue;
+    if (typeof v === "number") gl.uniform1f(l, v);
+    else if (v.unit !== undefined) { gl.activeTexture(gl.TEXTURE0 + v.unit); gl.bindTexture(gl.TEXTURE_2D, v.tex); gl.uniform1i(l, v.unit); }
+    else if (v.length === 2) gl.uniform2fv(l, v); else if (v.length === 3) gl.uniform3fv(l, v);
+    else gl.uniformMatrix3fv(l, false, v);
+  }
+}
+
+// ---- pita huruf: semua bahasa jadi satu gambar ----
+const TW = 32, TH = 56, KOL = 64;
+let UBIN, texHuruf;
+function buatHuruf() {
+  const ukur = document.createElement("canvas").getContext("2d"), F = 'px "JetBrains Mono", "DejaVu Sans Mono", Menlo, Consolas, "Noto Sans", system-ui, sans-serif';
+  const daftar = []; let n = 0;
+  for (const kata of SAYANG) {
+    ukur.font = "700 44" + F;
+    const w = ukur.measureText(kata).width, lebar = max(1, round(w / 27));
+    daftar.push([kata, n, lebar, w]); n += lebar + 1;
+  }
+  const brs = Math.ceil(n / KOL), c = document.createElement("canvas");
+  c.width = KOL * TW; c.height = brs * TH;
+  const g = c.getContext("2d");
+  g.fillStyle = "#000"; g.fillRect(0, 0, c.width, c.height); g.fillStyle = "#fff"; g.textAlign = "center";
+  for (const [kata, awal, lebar, w] of daftar) {
+    const s = document.createElement("canvas"); s.width = lebar * TW; s.height = TH;
+    const h = s.getContext("2d"); h.font = "700 44" + F; h.fillStyle = "#fff"; h.textAlign = "center";
+    h.setTransform(min(1.25, (lebar * TW) / w), 0, 0, 1, (lebar * TW) / 2, 42); h.fillText(kata, 0, 0);
+    for (let i = 0; i < lebar; i++) g.drawImage(s, i * TW, 0, TW, TH, ((awal + i) % KOL) * TW, floor((awal + i) / KOL) * TH, TW, TH);
+  }
+  UBIN = [n, KOL, brs];
+  texHuruf = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, texHuruf);
+  gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, c); gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  gl.texParameterf(gl.TEXTURE_2D, gl.TEXTURE_MAX_LOD, 3);
+}
+
+// ---- susun semua bentuk ke memori kartu grafis ----
+const HP = min(screen.width, screen.height) < 700;
+const RAPAT = HP ? { cw: 0.036, ch: 0.06 } : { cw: 0.029, ch: 0.048 };
+let PEONY, JUMLAH, vaoKelopak, nKelopak, vaoTetap, nTetap, P = {}, buf = {}, vaoPindah = {};
+
+function atribut(b, daftar, langkah, mulai = 0) {
+  gl.bindBuffer(gl.ARRAY_BUFFER, b); let o = 0;
+  for (const [n, jenis, norm, byte] of daftar) {
+    gl.enableVertexAttribArray(mulai); gl.vertexAttribPointer(mulai, n, jenis, norm, langkah, o);
+    gl.vertexAttribDivisor(mulai++, 1); o += n * byte;
+  }
+}
+const penyangga = (data) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); return b; };
+function vao(isiVao) { const v = gl.createVertexArray(); gl.bindVertexArray(v); isiVao(); gl.bindVertexArray(null); return v; }
+
+function susunPembuka() {
+  PEONY = [1, 2, 3].map((b) => buatPeony(b, RAPAT.cw, RAPAT.ch));
+  const a = [];
+  BUNGA.forEach((b, i) => PEONY[b.model].forEach((s) => a.push(s[0], s[1], s[2], s[3], s[4], s[5], s[6], s[7], s[8], i, ...warnaKelopak(s, b.pucat), 0)));
+  nKelopak = a.length / 14;
+  const f = gl.FLOAT;
+  vaoKelopak = vao(() => atribut(penyangga(new Float32Array(a)), [[4, f, false, 4], [4, f, false, 4], [2, f, false, 4], [4, f, false, 4]], 56));
+  const k = new Kumpulan(RAPAT.cw * 0.86, RAPAT.ch * 0.86); rangkaian(k); nTetap = k.n;
+  const b = new Float32Array(k.n * 16);
+  for (let i = 0; i < k.n; i++) [k.P, k.U, k.V, k.C].forEach((s, j) => { for (let m = 0; m < 4; m++) b[i * 16 + j * 4 + m] = s[i * 4 + m]; });
+  vaoTetap = vao(() => atribut(penyangga(b), [[4, f, false, 4], [4, f, false, 4], [4, f, false, 4], [4, f, false, 4]], 64));
+  JUMLAH = Math.ceil((nKelopak + nTetap) / 12) * 12;
+}
+
+function susunBentuk(id) {
+  let k, s = 1;
+  for (let coba = 0; coba < 4; coba++) {      // cari kerapatan yang memakai hampir semua huruf
+    k = new Kumpulan(RAPAT.cw * s, RAPAT.ch * s); BENTUK[id](k);
+    if (id === "buket") break;
+    const r = k.n / (JUMLAH * 0.86);
+    if (r <= 1.12 && (r > 0.85 || s <= 0.5)) break;
+    s = max(0.5, s * r ** 0.52);
+  }
+  const n = min(k.n, JUMLAH), blok = JUMLAH / 12, r = acak(id.length * 7 + 5), urut = [...Array(blok).keys()];
+  for (let i = blok - 1; i > 0; i--) { const j = floor(r() * (i + 1)); [urut[i], urut[j]] = [urut[j], urut[i]]; }
+  const data = new ArrayBuffer(JUMLAH * 36), F = new Float32Array(data), I = new Int16Array(data), B = new Uint8Array(data);
+  for (let i = 0; i < JUMLAH; i++) {
+    const di = urut[floor(i / 12)] * 12 + (i % 12), a = i < n ? i : floor(r() * n), z = i < n ? 32767 : 0;
+    for (let m = 0; m < 4; m++) {
+      F[di * 9 + m] = k.P[a * 4 + m];
+      I[di * 18 + 8 + m] = jepit(m < 3 ? k.U[a * 4 + m] * 4 : k.U[a * 4 + 3] / 4, -1, 1) * z;
+      I[di * 18 + 12 + m] = jepit(m < 3 ? k.V[a * 4 + m] * 4 : k.V[a * 4 + 3] / 10, -1, 1) * z;
+      B[di * 36 + 32 + m] = round(jepit(k.C[a * 4 + m]) * 255);
+    }
+  }
+  buf[id] = penyangga(data);
+}
+const tataPindah = [[4, 5126, false, 4], [4, 5122, true, 2], [4, 5122, true, 2], [4, 5121, true, 1]];
+const pasangan = (a, b) => vaoPindah[a + b] ??= vao(() => { atribut(buf[a], tataPindah, 36); atribut(buf[b], tataPindah, 36, 4); });
+
+// ---- ukuran layar ----
+let W, H, DPR, skala = 1, kanvas = {};
+function tekstur(w, h, dalam) {
+  const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.texStorage2D(gl.TEXTURE_2D, 1, dalam ? gl.DEPTH_COMPONENT24 : gl.RGBA8, w, h);
+  const f = dalam ? gl.NEAREST : gl.LINEAR;
+  for (const [a, b] of [[gl.TEXTURE_MIN_FILTER, f], [gl.TEXTURE_MAG_FILTER, f], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, a, b);
+  return t;
+}
+function bingkai(warna, dalam) {
+  const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, warna, 0);
+  if (dalam) gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, dalam, 0);
+  return f;
+}
+function ukur() {
+  const lw = innerWidth, lh = innerHeight;
+  DPR = min(devicePixelRatio || 1, 2, sqrt(2.6e6 / (lw * lh))) * skala;
+  W = max(2, round(lw * DPR)); H = max(2, round(lh * DPR)); layar.width = W; layar.height = H;
+  const k = kanvas;
+  for (const t of k.tex ?? []) gl.deleteTexture(t);
+  for (const f of k.fb ?? []) gl.deleteFramebuffer(f);
+  for (const r of k.rb ?? []) gl.deleteRenderbuffer(r);
+  k.warna = tekstur(W, H); k.dalam = tekstur(W, H, true); k.f = bingkai(k.warna, k.dalam);
+  const ms = min(4, gl.getParameter(gl.MAX_SAMPLES)); k.ms = gl.createFramebuffer(); k.rb = [];
+  gl.bindFramebuffer(gl.FRAMEBUFFER, k.ms);
+  for (const [j, t] of [[gl.RGBA8, gl.COLOR_ATTACHMENT0], [gl.DEPTH_COMPONENT24, gl.DEPTH_ATTACHMENT]]) {
+    const r = gl.createRenderbuffer(); k.rb.push(r); gl.bindRenderbuffer(gl.RENDERBUFFER, r);
+    gl.renderbufferStorageMultisample(gl.RENDERBUFFER, ms, j, W, H); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, t, gl.RENDERBUFFER, r);
+  }
+  k.kecil = [4, 4, 16, 16].map((s) => { const w = max(1, round(W / s)), h = max(1, round(H / s)), t = tekstur(w, h); return { w, h, t, f: bingkai(t) }; });
+  k.tex = [k.warna, k.dalam, ...k.kecil.map((x) => x.t)]; k.fb = [k.f, k.ms, ...k.kecil.map((x) => x.f)];
+}
+
+// ---- kamera ----
+const KUNCI = [ // waktu  x     y     z    putar naik tinggi miring
+  [-1, 0, -0.6, 0, 0, 0, 0.36, 90], [0, 0, -0.6, 0, 0, 0, 0.38, 90], [1, 0, -0.4, 0, 0.05, 0, 0.6, 72],
+  [2, 0.02, -0.1, 0, 0.12, 0.02, 1.35, 34], [3, 0, 0.22, 0.1, 0.1, 0.04, 2.6, 5], [4.4, 0, 0.42, 0.3, -0.1, 0.06, 3.3, -2],
+  [6.7, 0, 0.92, 0.3, -0.22, 0.05, 4.25, 0], [8.9, 0, 1.18, 0.3, 0.04, 0.03, 4.75, 1], [11.1, 0, 1.18, 0.3, 0.2, 0.05, 4.8, 0], [13.6, 0, 1.18, 0.3, 0, 0.03, 4.7, 0]];
+const JALUR = [1, 2, 3, 4, 5, 6, 7].map((c) => pchip(KUNCI.map((k) => k[0]), KUNCI.map((k) => (c === 6 ? Math.log(k[c]) : k[c]))));
+let seret = 0, seretKe = 0, seretY = 0, seretYKe = 0;
+
+function kamera(t, i, j, k) {
+  const asp = W / H, tegak = asp < 1, ti = t * LAJU;
+  const ph = (tegak ? 0.34 : 0.28) * halus(2, 6, t);     // ruang di bawah untuk kata-kata
+  let geser, putar, naik, vh, miring = 0, fokus;
+  const pas = (a) => max((2 * a.luas[1]) / (tegak ? 0.66 : 0.72), (2 * a.luas[0]) / (asp * 0.94));
+  const A = ADEGAN[i], B = ADEGAN[j], turun = tegak ? 0.2 : 0.2;
+  if (t < 24) {
+    const [x, y, z, pu, na, lv, mi] = JALUR.map((f) => f(ti));
+    const lurus = halus(1.6, 3.1, ti), uj = TANGKAI[0].titik(tulis(ti) - (0.1 * exp(lv)) / 0.38);
+    fokus = baur(uj, [x, y, z], lurus); putar = pu; naik = na; miring = (mi * PI) / 180;
+    const sa = asp / (1 - ph), tingkat = halus(12, 13.6, ti);
+    vh = (exp(lv) / (1 - ph)) * max(1, 0.84 / sa);
+    vh = campur(vh, pas(A), halus(14, 20, t));
+    fokus = baur(fokus, [0, A.y, 0], tingkat);
+    geser = [0, campur(ph, turun, halus(14, 20, t))];
+  } else {
+    fokus = [0, campur(A.y, B.y, k), 0]; putar = 0; naik = campur(A.naik, B.naik, k);
+    vh = exp(campur(Math.log(pas(A)), Math.log(pas(B)), k)) * (1 + 0.1 * sin(PI * k)) * (1 + 0.02 * sin(t * 0.3));
+    geser = [0, turun];
+  }
+  putar += seret; naik = jepit(naik + seretY, -0.5, 1.2);
+  const ke = [sin(putar) * cos(naik), sin(naik), cos(putar) * cos(naik)];
+  const mata = fokus.map((v, m) => v + ke[m] * vh * 2.2);
+  const X = satuan(silang([0, 1, 0], ke)), Y = silang(ke, X), c = cos(miring), s = sin(miring);
+  const kn = X.map((v, m) => c * v + s * Y[m]), at = X.map((v, m) => -s * v + c * Y[m]);
+  // kolom demi kolom, seperti yang diminta WebGL
+  return { uMata: mata, uR: [kn[0], at[0], -ke[0], kn[1], at[1], -ke[1], kn[2], at[2], -ke[2]], uGeser: geser, uAsp: asp, vh, kn, at, fokus };
+}
+function gerakan({ ry = 0, rz = 0, s = 1, x = 0, y = 0 }) {
+  const a = cos(ry) * s, b = sin(ry) * s, c = cos(rz), d = sin(rz);
+  return [[a * c, a * d, -b, -s * d, s * c, 0, b * c, b * d, a], [x, y, 0]];
+}
+
+// ---- kembang api ----
+const LETUSAN = [];
+{
+  const r = acak(31), w = [[1, 0.7, 0.2], [1, 0.25, 0.55], [0.4, 0.8, 1], [1, 0.95, 0.8], [0.8, 0.4, 1]];
+  const tambah = (t, i) => LETUSAN.push({ t, p: [(r() - 0.5) * 3.4, 0.3 + r() * 1.7, -1.4 + r() * 1.2], w: w[i % 5], b: 1.3 + r() * 1.1, j: 0, s: r() * 99 });
+  for (let i = 0; i < 26; i++) tambah(144 + i * 0.75 + (i % 3 ? 0 : 0.02), i);
+  for (let i = 0; i < 14; i++) tambah(252 + i * 0.75, i);
+  LETUSAN.forEach((l) => { if (l.t > 250) l.p[1] += 1.4; });
+}
+
+// ---- satu gambar ----
+let info;
+function gambar(t) {
+  let i = ADEGAN.length - 1; while (i > 0 && t < ADEGAN[i].mulai - PINDAH / 2) i--;
+  // i = adegan yang dituju atau sedang tampil; selama pindah, a -> b
+  const k0 = i > 0 ? jepit((t - ADEGAN[i].mulai + PINDAH / 2) / PINDAH) : 1;
+  const a = k0 < 1 ? i - 1 : i, b = i, A = ADEGAN[a], B = ADEGAN[b], lembut = halus(0, 1, k0);
+  const cam = (info = kamera(t, a, b, a === b ? 0 : lembut)), k = kanvas;
+  const huruf = { unit: 0, tex: texHuruf }, dasar = { ...cam, uT: t, uUbin: UBIN, uHuruf: huruf };
+  gl.bindFramebuffer(gl.FRAMEBUFFER, k.ms); gl.viewport(0, 0, W, H);
+  gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.bindVertexArray(null);
+  gl.useProgram(P.asap.p);
+  isi(P.asap, { ...dasar, uWarna: baur(A.asap, B.asap, lembut), uUk: [W, H], uSel: max(4, round(8 * DPR)), uKuat: halus(0.3, 5, t) });
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  gl.enable(gl.DEPTH_TEST);
+  if (t < 24) {
+    const ti = t * LAJU, tumbuh = BUNGA.map((g) => {
+      const u = max(0, ti - g.mulai), n = 1 - (1 - min(u / 2.6, 1)) ** 3;
+      return [g.ukuran * (0.3 + 0.7 * n), halus(0.35, 3, u), g.mulai, 0];
+    });
+    gl.useProgram(P.kelopak.p); isi(P.kelopak, { ...dasar, uTi: ti, uSel: [RAPAT.cw, RAPAT.ch] });
+    gl.uniformMatrix3fv(P.kelopak.u.uM, false, BUNGA.flatMap((g) => [...g.x, ...g.y, ...g.z]));
+    gl.uniform3fv(P.kelopak.u.uAt, BUNGA.flatMap((g) => g.at)); gl.uniform4fv(P.kelopak.u.uB, tumbuh.flat());
+    gl.bindVertexArray(vaoKelopak); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, nKelopak);
+    gl.useProgram(P.tetap.p); isi(P.tetap, { ...dasar, uTi: ti });
+    gl.bindVertexArray(vaoTetap); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, nTetap);
+  } else {
+    const [mA, oA] = gerakan(A.gerak(t)), [mB, oB] = gerakan(B.gerak(t)), id = (x) => (x === "akhir" ? "buket" : x);
+    gl.useProgram(P.pindah.p);
+    isi(P.pindah, { ...dasar, uMA: mA, uMB: mB, uOA: oA, uOB: oB, uK: a === b ? 0 : k0, uDenyut: halus(24, 28, t) });
+    gl.bindVertexArray(pasangan(id(A.id), id(B.id))); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, JUMLAH);
+  }
+  const ada = (x, y) => halus(x, x + 3, t) * (1 - halus(y - 2, y, t));
+  const emas = max(ada(103, 122), ada(144, 164)), gugur = max(ada(13, 29), ada(123, 142), ada(231, 999), emas);
+  if (gugur > 0.01) {                   // kelopak dan serpihan emas
+    gl.useProgram(P.gugur.p); gl.bindVertexArray(null);
+    isi(P.gugur, { ...dasar, uJml: gugur * 1.15, uLuas: [(cam.vh * cam.uAsp) / 2, cam.vh / 2], uTengah: cam.fokus[1],
+      uW1: emas > 0.01 ? [1, 0.55, 0.1] : [1, 0.03, 0.2], uW2: emas > 0.01 ? [1, 0.85, 0.45] : [1, 0.3, 0.55] });
+    gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, 90);
+  }
+  gl.depthMask(false); gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+  gl.useProgram(P.kembang.p); gl.bindVertexArray(null);
+  let kilat = 0;
+  for (const l of [...LETUSAN, ...sentuhan]) {
+    const u = (l.j ? performance.now() / 1000 : t) - l.t; if (u < 0 || u > 3.2) continue;
+    isi(P.kembang, { ...cam, uUmur: u, uPusat: l.p, uWarna: l.w, uBenih: l.s, uJenis: l.j, uBesar: l.b, uPx: H });
+    gl.drawArrays(gl.POINTS, 0, l.j ? 260 : 900);
+    if (!l.j) kilat += 0.05 * exp(-u * 7);
+  }
+  kilat += 0.55 * exp(-(((t - 144) / 0.35) ** 2));
+  gl.disable(gl.BLEND); gl.depthMask(true);
+  gl.bindFramebuffer(gl.READ_FRAMEBUFFER, k.ms); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, k.f);
+  gl.blitFramebuffer(0, 0, W, H, 0, 0, W, H, gl.COLOR_BUFFER_BIT, gl.NEAREST);
+  gl.blitFramebuffer(0, 0, W, H, 0, 0, W, H, gl.DEPTH_BUFFER_BIT, gl.NEAREST);
+  const lukis = (g, f, w, h, n) => { gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.viewport(0, 0, w, h); gl.useProgram(g.p); isi(g, n); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+  const [s1, s2, s3, s4] = k.kecil, tx = (o, unit = 1) => ({ unit, tex: o.t ?? o });
+  lukis(P.ambil, s1.f, s1.w, s1.h, { uA: tx(k.warna), uUk: [s1.w, s1.h] });
+  lukis(P.kabur, s2.f, s2.w, s2.h, { uA: tx(s1), uArah: [1, 0] }); lukis(P.kabur, s1.f, s1.w, s1.h, { uA: tx(s2), uArah: [0, 1] });
+  lukis(P.kabur, s3.f, s3.w, s3.h, { uA: tx(s1), uArah: [1.2, 0] }); lukis(P.kabur, s4.f, s4.w, s4.h, { uA: tx(s3), uArah: [0, 1.2] });
+  lukis(P.kabur, s3.f, s3.w, s3.h, { uA: tx(s4), uArah: [2, 0] }); lukis(P.kabur, s4.f, s4.w, s4.h, { uA: tx(s3), uArah: [0, 2] });
+  lukis(P.akhir, null, W, H, { uA: tx(k.warna, 1), uZ: tx(k.dalam, 2), uK1: tx(s1, 3), uK2: tx(s4, 4), uUk: [W, H], uT: t % 10,
+    uPudar: halus(-0.3, 0.8, t), uSapu: t < 24 ? 2 - (t - 16) * 0.85 : 2 - (t - 246) * 0.85, uKilat: kilat });
+}
+
+// ---- kata-kata ----
+const isiNama = (s) => s.replaceAll("{nama}", NAMA);
+const JADWAL = ADEGAN.flatMap((a) => {
+  const d = KATA[a.id] ?? [], m = a.id === "buket" ? 15.5 : a.mulai + 1, s = a.akhir - 0.6;
+  const berat = d.map((x) => 55 + x.length), total = berat.reduce((x, y) => x + y, 0); let t = m;
+  return d.map((teks, i) => { const w = t; t += ((s - m) * berat[i]) / total; return { teks: isiNama(teks), dari: w, sampai: t - 0.7 }; });
+});
+let kataKini = -1, hapus;
+function tampilKata(t) {
+  const i = JADWAL.findIndex((k) => t >= k.dari && t < k.sampai), el = $("kata");
+  if (i === kataKini) return;
+  kataKini = i; clearTimeout(hapus);
+  if (i < 0) { el.classList.remove("ada"); return; }
+  el.classList.remove("ada"); el.replaceChildren(); let n = 0;
+  JADWAL[i].teks.split("*").forEach((bagian, j) => {
+    const wadah = j % 2 ? document.createElement("em") : document.createDocumentFragment();
+    bagian.split(/(\s+)/).forEach((kata) => {
+      if (!kata.trim()) { wadah.append(kata); return; }
+      const s = document.createElement("span"); s.textContent = kata; s.style.setProperty("--i", n++); wadah.append(s);
+    });
+    el.append(wadah);
+  });
+  el.offsetWidth; el.classList.add("ada");
+}
+
+// ---- jalannya cerita ----
+const lagu = $("lagu"), uji = new URLSearchParams(location.search);
+let jam = 0, jalan = false, jeda = false, lalu = 0, lambat = 0, siap = false, mulaiMasuk = 0;
+const sentuhan = [];
+function putaran(kini) {
+  requestAnimationFrame(putaran);
+  const dt = min(0.1, (kini - lalu) / 1000 || 0); lalu = kini;
+  if (!siap) return;
+  if (jalan && !jeda) {
+    jam = min(jam + dt, TAMAT + 600);
+    if (!lagu.paused && lagu.readyState > 2) { const b = lagu.currentTime - jam; jam = abs(b) > 0.25 ? lagu.currentTime : jam + b * 0.06; }
+    // kalau perangkatnya berat, turunkan ketajaman sedikit
+    lambat = campur(lambat, dt > 0.042 ? 1 : 0, 0.02);
+    if (lambat > 0.6 && skala > 0.5 && !document.hidden) { skala *= 0.82; lambat = 0; ukur(); }
+  }
+  seret += (seretKe - seret) * 0.12; seretY += (seretYKe - seretY) * 0.12;
+  if (!menahan) { seretKe *= 0.985; seretYKe *= 0.985; }
+  if (jalan) {
+    gambar(jam); tampilKata(jam);
+    $("garis").style.transform = `scaleX(${jepit(jam / TAMAT)})`;
+    $("tamat").classList.toggle("ada", jam >= TAMAT);
+    if (jam >= TAMAT) $("kendali").classList.remove("ada");
+  } else gambar(123 + 3 + (kini / 1000) % 12);      // layar pembuka: hati yang berdetak
+}
+function mulai(t = 0) {
+  jam = t; jalan = true; jeda = false; kataKini = -1; seretKe = seretYKe = 0;
+  $("buka").style.opacity = 0; setTimeout(() => ($("buka").style.display = "none"), 900);
+  $("kendali").classList.add("ada");
+  lagu.currentTime = t; aturJeda(false);
+}
+function aturJeda(v) {
+  jeda = v; v ? lagu.pause() : jam < TAMAT && lagu.play().catch(() => {});
+  $("tjeda").setAttribute("aria-label", v ? "Lanjutkan" : "Jeda");
+  $("tjeda").querySelector("path").setAttribute("d", v ? "M8 5l11 7-11 7z" : "M9 5v14M15 5v14");
+}
+$("mulai").onclick = () => mulai();
+$("tlagi").onclick = () => mulai();
+$("tjeda").onclick = () => aturJeda(!jeda);
+$("tsuara").onclick = () => {
+  lagu.muted = !lagu.muted; $("tsuara").setAttribute("aria-label", lagu.muted ? "Nyalakan musik" : "Matikan musik");
+  $("tsuara").querySelector("path").setAttribute("d", lagu.muted ? "M4 10v4h4l5 4V6L8 10zM17 10l4 4M21 10l-4 4" : "M4 10v4h4l5 4V6L8 10zM17 9a4 4 0 0 1 0 6");
+};
+$("tsurat").onclick = () => { const s = $("surat"); s.showModal(); s.focus(); s.scrollTop = 0; };
+$("surat").onclick = (e) => { if (e.target === $("surat")) $("surat").close(); };
+document.addEventListener("visibilitychange", () => { if (jalan && !jeda) document.hidden ? lagu.pause() : jam < TAMAT && lagu.play().catch(() => {}); });
+addEventListener("keydown", (e) => {
+  if (!jalan || $("surat").open || e.target.tagName === "BUTTON") return;
+  if (e.key === " ") { e.preventDefault(); aturJeda(!jeda); }
+  const g = { ArrowRight: 5, ArrowLeft: -5 }[e.key];
+  if (g) { jam = jepit(jam + g, 0, TAMAT); lagu.currentTime = jam; }
+});
+
+// geser untuk memutar, sentuh untuk menabur hati
+let menahan = null;
+layar.addEventListener("pointerdown", (e) => { menahan = { x: e.clientX, y: e.clientY, a: seretKe, b: seretYKe, jauh: 0 }; layar.setPointerCapture(e.pointerId); });
+layar.addEventListener("pointermove", (e) => {
+  if (!menahan) return;
+  const dx = e.clientX - menahan.x, dy = e.clientY - menahan.y; menahan.jauh = max(menahan.jauh, hypot(dx, dy));
+  seretKe = menahan.a - dx * 0.006; seretYKe = jepit(menahan.b + dy * 0.004, -0.5, 0.9);
+});
+const lepas = (e) => {
+  if (menahan && menahan.jauh < 8 && info && e.type === "pointerup") {
+    const nx = (e.clientX / innerWidth) * 2 - 1 - info.uGeser[0], ny = 1 - (e.clientY / innerHeight) * 2 - info.uGeser[1], z = info.vh * 2.2;
+    const p = info.fokus.map((v, m) => v + info.kn[m] * nx * z * info.uAsp / 4.4 + info.at[m] * ny * z / 4.4);
+    sentuhan.push({ t: performance.now() / 1000, p, w: [1, 0.25, 0.55], b: info.vh * 0.09, j: 1, s: Math.random() * 99 });
+    if (sentuhan.length > 8) sentuhan.shift();
+  }
+  menahan = null;
+};
+layar.addEventListener("pointerup", lepas); layar.addEventListener("pointercancel", lepas);
+
+// ---- persiapan ----
+(async function siapkan() {
+  const tombol = $("mulai"), napas = () => new Promise((r) => setTimeout(r));
+  $("judul").textContent = NAMA.toLowerCase() === "sayang" ? "Untuk kamu, sayang" : "Untuk " + NAMA;
+  for (const s of SURAT) { const p = document.createElement("p"); p.textContent = isiNama(s); $("surat").append(p); }
+  { const p = document.createElement("p"); p.textContent = "Dari " + DARI; $("surat").append(p);
+    const b = document.createElement("button"); b.className = "tombol"; b.textContent = "Tutup surat"; b.onclick = () => $("surat").close(); $("surat").append(b); }
+  if (!gl) { tombol.textContent = "Browser ini belum mendukung"; $("buka").lastElementChild.textContent = "Coba buka di Chrome atau Safari terbaru"; return; }
+  lagu.src = MUSIK;
+  try { await Promise.race([document.fonts.load('700 44px "JetBrains Mono"'), new Promise((r) => setTimeout(r, 2500))]); } catch {}
+  buatHuruf();
+  P = { kelopak: program(HURUF_VS + KELOPAK_VS, HURUF_FS), tetap: program(HURUF_VS + TETAP_VS, HURUF_FS), pindah: program(HURUF_VS + PINDAH_VS, HURUF_FS),
+        asap: program(LAYAR_VS, ASAP_FS), kembang: program(KEMBANG_VS, KEMBANG_FS), gugur: program(GUGUR_VS, GUGUR_FS),
+        ambil: program(LAYAR_VS, AMBIL_FS), kabur: program(LAYAR_VS, KABUR_FS), akhir: program(LAYAR_VS, AKHIR_FS) };
+  susunPembuka(); ukur(); addEventListener("resize", ukur);
+  const semua = ["hati", ...Object.keys(BENTUK).filter((x) => x !== "akhir" && x !== "hati")];
+  requestAnimationFrame(putaran);
+  for (let i = 0; i < semua.length; i++) {
+    susunBentuk(semua[i]); if (!i) siap = true;
+    tombol.textContent = `Menyusun huruf ${round(((i + 1) / semua.length) * 100)}%`; await napas();
+  }
+  PEONY = null; tombol.disabled = false; tombol.textContent = "Buka hadiahnya";
+  if (uji.has("t")) { mulai(+uji.get("t")); if (uji.has("diam")) aturJeda(true); }   // ?t=99 loncat ke detik 99
+})().catch((e) => { console.error(e); $("mulai").textContent = "Gagal dimuat, coba muat ulang"; });
+</script>
+</body>
+</html>
